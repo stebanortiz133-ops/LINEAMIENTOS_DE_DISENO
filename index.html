@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600;700;800;900&family=Barlow:wght@300;400;500;600&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<title>Diagnóstico Urbano — Problemas, Potencialidades y Lineamientos · Urbanismo II</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; min-height: 100vh; }
+
+:root {
+  --paper:  #F7F6F2;
+  --ink:    #0D0D0D;
+  --g7:     #444;
+  --g5:     #777;
+  --g3:     #C8C5BE;
+  --g1:     #ECEAE4;
+  --prob:   #B83025;
+  --prob-l: #F9EDEC;
+  --prob-m: #E8998A;
+  --pot:    #2B6240;
+  --pot-l:  #EAF3ED;
+  --pot-m:  #8DC4A0;
+  --lin:    #1C3A5E;
+  --lin-l:  #E8EDF5;
+  --lin-m:  #7FA0C4;
+  --gold:   #C49A22;
+  --font:   'Barlow', system-ui, sans-serif;
+  --cond:   'Barlow Condensed', system-ui, sans-serif;
+  --mono:   'IBM Plex Mono', monospace;
+}
+
+body { font-family: var(--font); background: var(--paper); color: var(--ink);
+  font-size: 14px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+
+/* ─── HEADER ───────────────────────────────── */
+.hdr { background: var(--ink); color: #fff; padding: 0; }
+.hdr-top { padding: 36px 64px 28px; display: flex; align-items: flex-end;
+  justify-content: space-between; gap: 40px; border-bottom: 1px solid #2A2A2A; }
+.hdr-title-block { flex: 1; }
+.hdr-eyebrow { font-family: var(--mono); font-size: 9px; letter-spacing: 3px;
+  text-transform: uppercase; color: #777; margin-bottom: 14px; }
+.hdr-title { font-family: var(--cond); font-size: clamp(32px, 4.5vw, 60px);
+  font-weight: 800; letter-spacing: -1px; line-height: .95; color: #fff;
+  text-transform: uppercase; margin-bottom: 10px; }
+.hdr-title span { color: var(--gold); }
+.hdr-sub { font-size: 12px; font-weight: 300; color: #888; letter-spacing: .3px; }
+.hdr-meta { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; flex-shrink: 0; }
+.hdr-meta-row { font-family: var(--mono); font-size: 9px; color: #666;
+  letter-spacing: 1.5px; text-transform: uppercase; }
+.hdr-meta-row strong { color: #aaa; }
+.hdr-stats { display: grid; grid-template-columns: repeat(4, 1fr); }
+.hs { padding: 20px 64px 18px; border-right: 1px solid #1A1A1A; }
+.hs:last-child { border-right: none; }
+.hs-v { font-family: var(--cond); font-size: 28px; font-weight: 700; line-height: 1;
+  margin-bottom: 4px; }
+.hs-v.red   { color: var(--prob); }
+.hs-v.green { color: var(--pot); }
+.hs-v.blue  { color: var(--lin-m); }
+.hs-v.gold  { color: var(--gold); }
+.hs-l { font-family: var(--mono); font-size: 8px; letter-spacing: 2px;
+  text-transform: uppercase; color: #555; }
+
+/* ─── NAV ───────────────────────────────────── */
+.nav { background: #fff; border-bottom: 1px solid var(--g1);
+  display: flex; padding: 0 64px; position: sticky; top: 0; z-index: 90;
+  overflow-x: auto; box-shadow: 0 2px 16px rgba(0,0,0,.06); }
+.nav::-webkit-scrollbar { height: 0; }
+.nb { padding: 16px 0; margin-right: 32px; border: none; background: transparent;
+  font-family: var(--cond); font-size: 12px; font-weight: 600; letter-spacing: 2px;
+  text-transform: uppercase; color: #AAA; cursor: pointer; white-space: nowrap;
+  border-bottom: 3px solid transparent; transition: all .16s; }
+.nb:hover { color: var(--ink); }
+.nb.p.active { color: var(--prob); border-bottom-color: var(--prob); }
+.nb.pt.active { color: var(--pot); border-bottom-color: var(--pot); }
+.nb.l.active { color: var(--lin); border-bottom-color: var(--lin); }
+.nb.i.active { color: var(--ink); border-bottom-color: var(--gold); }
+
+/* ─── CONTENT ───────────────────────────────── */
+.cnt { width: 100%; padding: 0 64px 80px; }
+.pnl { display: none; }
+.pnl.active { display: block; }
+
+@keyframes fadeIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+.tab-content { animation: fadeIn .25s ease; }
+
+/* ─── SECTION HEADER ────────────────────────── */
+.sec-hdr { padding: 52px 0 36px; display: flex; align-items: flex-end; gap: 24px;
+  border-bottom: 1px solid var(--g1); margin-bottom: 40px; }
+.sec-num { font-family: var(--cond); font-size: 120px; font-weight: 900;
+  line-height: .85; letter-spacing: -6px; user-select: none; flex-shrink: 0;
+  margin-bottom: -8px; }
+.sec-num.red   { color: var(--prob); opacity: .15; }
+.sec-num.green { color: var(--pot); opacity: .15; }
+.sec-num.blue  { color: var(--lin); opacity: .15; }
+.sec-label { font-family: var(--mono); font-size: 9px; letter-spacing: 3px;
+  text-transform: uppercase; margin-bottom: 8px; }
+.sec-label.red   { color: var(--prob); }
+.sec-label.green { color: var(--pot); }
+.sec-label.blue  { color: var(--lin); }
+.sec-title { font-family: var(--cond); font-size: clamp(24px,3vw,42px);
+  font-weight: 700; letter-spacing: -1px; text-transform: uppercase; line-height: 1.1; }
+.sec-desc { font-size: 13px; color: var(--g5); font-weight: 300; margin-top: 6px; max-width: 600px; }
+
+/* ─── ITEM CARD ─────────────────────────────── */
+.items-grid { display: flex; flex-direction: column; gap: 2px; }
+.item { display: grid; grid-template-columns: 64px 1fr 380px; gap: 0;
+  border: 1px solid var(--g1); background: #fff; transition: box-shadow .15s; }
+.item:hover { box-shadow: 0 4px 20px rgba(0,0,0,.08); z-index: 2; position: relative; }
+
+/* Number column */
+.item-n { display: flex; flex-direction: column; align-items: center;
+  justify-content: flex-start; padding: 20px 0; border-right: 1px solid var(--g1); }
+.item-code { font-family: var(--mono); font-size: 9px; letter-spacing: 1.5px;
+  text-transform: uppercase; writing-mode: vertical-lr; transform: rotate(180deg);
+  color: #bbb; font-weight: 400; margin-top: 8px; }
+
+/* Text column */
+.item-body { padding: 24px 28px; }
+.item-tag { display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--mono); font-size: 8px; font-weight: 500;
+  letter-spacing: 2px; text-transform: uppercase; padding: 3px 10px;
+  margin-bottom: 12px; border-radius: 2px; }
+.item-tag.prob { background: var(--prob-l); color: var(--prob); }
+.item-tag.pot  { background: var(--pot-l);  color: var(--pot); }
+.item-tag.lin  { background: var(--lin-l);  color: var(--lin); }
+.item-title { font-family: var(--cond); font-size: 18px; font-weight: 700;
+  letter-spacing: -.3px; text-transform: uppercase; line-height: 1.2;
+  margin-bottom: 10px; color: var(--ink); }
+.item-title.prob { color: var(--prob); }
+.item-title.pot  { color: var(--pot);  }
+.item-title.lin  { color: var(--lin);  }
+.item-desc { font-size: 13px; font-weight: 400; color: var(--g7); line-height: 1.7; margin-bottom: 14px; }
+.item-notes { display: flex; flex-direction: column; gap: 6px; }
+.note { display: flex; gap: 8px; font-size: 11.5px; color: var(--g5); line-height: 1.6; }
+.note-k { font-family: var(--mono); font-size: 9px; font-weight: 500;
+  letter-spacing: 1.5px; text-transform: uppercase; flex-shrink: 0; margin-top: 1px; color: #aaa; }
+.note-v { font-weight: 300; }
+.note-v strong { font-weight: 600; color: var(--ink); }
+
+/* Diagram column */
+.item-diagram { border-left: 1px solid var(--g1); padding: 16px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--paper); }
+.item-diagram svg { max-width: 100%; display: block; }
+.diag-caption { font-family: var(--mono); font-size: 8px; letter-spacing: 1.5px;
+  text-transform: uppercase; color: #aaa; text-align: center; margin-top: 8px; }
+
+/* ─── INTRO PANEL ───────────────────────────── */
+.intro-panel { padding: 52px 0 0; }
+.intro-lead { font-size: clamp(15px,1.8vw,20px); font-weight: 300; line-height: 1.75;
+  color: var(--g7); max-width: 800px; margin-bottom: 40px; }
+.intro-lead strong { font-weight: 600; color: var(--ink); }
+.intro-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; margin-bottom: 48px; }
+.intro-card { padding: 28px 28px 24px; border: 1px solid var(--g1); background: #fff; }
+.ic-num { font-family: var(--cond); font-size: 56px; font-weight: 900; line-height: 1;
+  letter-spacing: -3px; margin-bottom: 6px; }
+.ic-num.red   { color: var(--prob); }
+.ic-num.green { color: var(--pot); }
+.ic-num.blue  { color: var(--lin); }
+.ic-label { font-family: var(--mono); font-size: 9px; letter-spacing: 2.5px;
+  text-transform: uppercase; margin-bottom: 10px; }
+.ic-label.red   { color: var(--prob); }
+.ic-label.green { color: var(--pot); }
+.ic-label.blue  { color: var(--lin); }
+.ic-title { font-family: var(--cond); font-size: 16px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: -.2px; margin-bottom: 8px; }
+.ic-desc { font-size: 12px; font-weight: 300; color: var(--g5); line-height: 1.65; }
+
+/* Context block */
+.ctx { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-bottom: 40px; }
+.ctx-block { padding: 28px; border: 1px solid var(--g1); background: #fff; }
+.ctx-lbl { font-family: var(--mono); font-size: 8px; letter-spacing: 3px;
+  text-transform: uppercase; color: #aaa; margin-bottom: 18px; }
+.ctx-row { display: flex; justify-content: space-between; gap: 20px;
+  padding: 9px 0; border-bottom: 1px solid var(--g1); font-size: 13px; }
+.ctx-row:last-child { border-bottom: none; }
+.ctx-k { color: var(--g5); font-weight: 300; }
+.ctx-v { color: var(--ink); font-weight: 500; text-align: right; font-size: 12px; }
+
+/* ─── RESUMEN ───────────────────────────────── */
+.resumen { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2px; margin-top: 40px; border: 1px solid var(--g1); }
+.res-col { padding: 0; }
+.res-header { padding: 14px 20px; font-family: var(--cond); font-size: 11px;
+  font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #fff; }
+.res-header.prob { background: var(--prob); }
+.res-header.pot  { background: var(--pot);  }
+.res-header.lin  { background: var(--lin);  }
+.res-item { padding: 12px 20px; border-bottom: 1px solid var(--g1);
+  font-size: 12px; font-weight: 300; color: var(--g7); line-height: 1.5;
+  display: flex; gap: 10px; }
+.res-item:last-child { border-bottom: none; }
+.res-item-code { font-family: var(--mono); font-size: 9px; color: #bbb;
+  flex-shrink: 0; margin-top: 1px; }
+.res-item-text { font-weight: 400; color: var(--ink); }
+
+/* ─── FOOTER ─────────────────────────────────── */
+.ftr { background: var(--ink); color: #666; padding: 20px 64px;
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: var(--mono); font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; }
+
+@media (max-width:1100px) {
+  .hdr-top,.nav,.cnt,.ftr { padding-left:28px; padding-right:28px; }
+  .hs { padding-left:28px; padding-right:28px; }
+  .item { grid-template-columns: 1fr; }
+  .item-n { flex-direction:row; border-right:none; border-bottom:1px solid var(--g1); padding:12px 20px; }
+  .item-code { writing-mode:horizontal-tb; transform:none; margin-top:0; margin-left:8px; }
+  .item-diagram { border-left:none; border-top:1px solid var(--g1); }
+  .intro-grid,.ctx,.resumen { grid-template-columns:1fr; }
+  .hdr-stats { grid-template-columns:1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="hdr">
+  <div class="hdr-top">
+    <div class="hdr-title-block">
+      <div class="hdr-eyebrow">Urbanismo II · Sexto "A" · Universidad Católica de Cuenca · Período marzo–agosto 2026</div>
+      <h1 class="hdr-title">Problemas, Potencialidades<br>y <span>Lineamientos</span> de Intervención</h1>
+      <p class="hdr-sub">Sector El Batán · Av. México · Cuenca, Azuay · Ecuador · PIT O-6</p>
+    </div>
+    <div class="hdr-meta">
+      <div class="hdr-meta-row"><strong>Docente:</strong> Andrea Loja Torres</div>
+      <div class="hdr-meta-row"><strong>Entrega:</strong> 15 de mayo de 2026</div>
+      <div class="hdr-meta-row"><strong>Grupo:</strong> Michelle Marín · Esteban Ortíz · Nayeli León</div>
+      <div class="hdr-meta-row"><strong>Bloque:</strong> 1 · Valoración: 5 puntos</div>
+    </div>
+  </div>
+  <div class="hdr-stats">
+    <div class="hs"><div class="hs-v red">5</div><div class="hs-l">Problemas urbanos</div></div>
+    <div class="hs"><div class="hs-v green">5</div><div class="hs-l">Potencialidades</div></div>
+    <div class="hs"><div class="hs-v blue">5</div><div class="hs-l">Lineamientos</div></div>
+    <div class="hs"><div class="hs-v gold">46.277</div><div class="hs-l">m² área edificable</div></div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="nav">
+  <button class="nb i active" onclick="sw(0)">00 — Introducción</button>
+  <button class="nb p" onclick="sw(1)">01 — Problemas urbanos</button>
+  <button class="nb pt" onclick="sw(2)">02 — Potencialidades</button>
+  <button class="nb l" onclick="sw(3)">03 — Lineamientos</button>
+  <button class="nb i" onclick="sw(4)">— Síntesis</button>
+</nav>
+
+<main class="cnt">
+
+<!-- ══ T0 INTRO ══ -->
+<div class="pnl tab-content active" id="t0">
+  <div class="intro-panel">
+    <p class="intro-lead">Síntesis e interpretación del <strong>diagnóstico urbano del sector El Batán / Av. México</strong>, área de implantación del Campus Técnico Interprovincial Zona 6. El terreno (Clave Catastral 0804052002000, PIT O-6) es un predio de 46.277 m² totalmente edificables sobre Av. México, en zona urbana consolidada de Cuenca. Se identifican los problemas, potencialidades y lineamientos que articulan el proyecto arquitectónico con la estructura urbana real del sector.</p>
+
+    <div class="intro-grid">
+      <div class="intro-card">
+        <div class="ic-num red">5</div>
+        <div class="ic-label red">Problemas urbanos</div>
+        <div class="ic-title">Conflictos del sector</div>
+        <div class="ic-desc">Condicionantes negativas verificables y localizadas: movilidad, espacio público, fragmentación urbana, borde periurbano y déficit de equipamiento técnico.</div>
+      </div>
+      <div class="intro-card">
+        <div class="ic-num green">5</div>
+        <div class="ic-label green">Potencialidades</div>
+        <div class="ic-title">Oportunidades del sector</div>
+        <div class="ic-desc">Recursos y ventajas urbanas reales del sector: accesibilidad interprovincial, disponibilidad de suelo, centralidad educativa emergente y marco normativo favorable.</div>
+      </div>
+      <div class="intro-card">
+        <div class="ic-num blue">5</div>
+        <div class="ic-label blue">Lineamientos</div>
+        <div class="ic-title">Estrategias de intervención</div>
+        <div class="ic-desc">Directrices técnicas que responden a los problemas identificados y potencian las oportunidades del sector, articulando espacio público, movilidad, equipamiento y estructura urbana.</div>
+      </div>
+    </div>
+
+    <div class="ctx">
+      <div class="ctx-block">
+        <div class="ctx-lbl">Datos del predio — IPRUS</div>
+        <div class="ctx-row"><span class="ctx-k">Dirección</span><span class="ctx-v">México L-2 · El Batán · Cuenca</span></div>
+        <div class="ctx-row"><span class="ctx-k">Clasificación suelo</span><span class="ctx-v">URBANO · PIT O-6 Mixto</span></div>
+        <div class="ctx-row"><span class="ctx-k">Clave catastral</span><span class="ctx-v">0804052002000 · Zona 08 · Sector 04</span></div>
+        <div class="ctx-row"><span class="ctx-k">Área edificable</span><span class="ctx-v">46.277 m² (100% edificable)</span></div>
+        <div class="ctx-row"><span class="ctx-k">Longitud de frentes</span><span class="ctx-v">293,00 m sobre Av. México</span></div>
+        <div class="ctx-row"><span class="ctx-k">Restricciones</span><span class="ctx-v">Sin afectaciones · Sin FRM</span></div>
+      </div>
+      <div class="ctx-block">
+        <div class="ctx-lbl">Determinantes PIT O-6</div>
+        <div class="ctx-row"><span class="ctx-k">Uso principal</span><span class="ctx-v">COM_2A, COM_2B, RAD, RMD, SERV</span></div>
+        <div class="ctx-row"><span class="ctx-k">Uso restringido</span><span class="ctx-v">EQU_1 a EQU_11 (educativo)</span></div>
+        <div class="ctx-row"><span class="ctx-k">Altura máxima</span><span class="ctx-v">5–7 pisos · Implantación aislada</span></div>
+        <div class="ctx-row"><span class="ctx-k">Retiros</span><span class="ctx-v">Frontal 6 m · Lateral 4 m · Posterior 4 m</span></div>
+        <div class="ctx-row"><span class="ctx-k">IE Básico (5–7 piso)</span><span class="ctx-v">3,7 · Sección mín. vía 8 m</span></div>
+        <div class="ctx-row"><span class="ctx-k">Servicios</span><span class="ctx-v">Alcantarillado ✓ · Electricidad ✓ · Basura ✓</span></div>
+      </div>
+    </div>
+
+    <!-- Mapa esquemático del sector -->
+    <div style="border:1px solid var(--g1);background:#fff;padding:24px;margin-bottom:40px">
+      <div style="font-family:var(--mono);font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:#aaa;margin-bottom:16px">Esquema de localización — Sector El Batán · Av. México · Cuenca · PIT O-6</div>
+      <svg width="100%" viewBox="0 0 900 360" style="display:block">
+  <rect width="900" height="360" fill="#F7F6F2"/>
+  <rect x="0" y="155" width="900" height="36" fill="#D4A017" opacity=".35"/>
+  <text x="450" y="178" font-family="IBM Plex Mono,monospace" font-size="9" fill="#7A5E00" text-anchor="middle" letter-spacing="2" font-weight="600">AV. MEXICO — VIA ARTERIAL PRINCIPAL · 293 m de frente del predio</text>
+  <rect x="0" y="0" width="28" height="360" fill="#D4A017" opacity=".2"/>
+  <text x="14" y="90" font-family="IBM Plex Mono,monospace" font-size="7" fill="#7A5E00" text-anchor="middle" transform="rotate(-90,14,90)">AV. AMERICAS</text>
+  <rect x="40" y="10" width="100" height="140" fill="#E8E6E0" rx="1"/>
+  <rect x="150" y="10" width="80" height="140" fill="#E8E6E0" rx="1"/>
+  <rect x="240" y="10" width="100" height="140" fill="#E8E6E0" rx="1"/>
+  <rect x="350" y="10" width="80" height="140" fill="#E8E6E0" rx="1"/>
+  <rect x="440" y="10" width="100" height="140" fill="#E8E6E0" rx="1"/>
+  <rect x="550" y="10" width="80" height="140" fill="#E8E6E0" rx="1"/>
+  <rect x="640" y="10" width="100" height="140" fill="#E8E6E0" rx="1"/>
+  <rect x="750" y="10" width="140" height="100" fill="#2B6240" opacity=".12" rx="1" stroke="#2B6240" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="820" y="60" font-family="IBM Plex Mono,monospace" font-size="7.5" fill="#2B6240" text-anchor="middle">FERIA LIBRE</text>
+  <rect x="40" y="115" width="852" height="18" fill="#CCC" opacity=".6"/>
+  <text x="820" y="128" font-family="IBM Plex Mono,monospace" font-size="8" fill="#999">Av. PANAMA</text>
+  <rect x="200" y="191" width="490" height="145" fill="#1C3A5E" opacity=".15" rx="2" stroke="#1C3A5E" stroke-width="2.5"/>
+  <text x="445" y="255" font-family="Barlow Condensed,sans-serif" font-size="14" fill="#1C3A5E" font-weight="800" text-anchor="middle">TERRENO CAMPUS 46.277 m2</text>
+  <text x="445" y="272" font-family="IBM Plex Mono,monospace" font-size="8.5" fill="#1C3A5E" text-anchor="middle">293 m frente · PIT O-6 Mixto · 100% edificable · sin restricciones</text>
+  <rect x="40" y="192" width="155" height="140" fill="#E8E6E0" rx="1"/>
+  <rect x="695" y="192" width="197" height="140" fill="#E8E6E0" rx="1"/>
+  <rect x="40" y="336" width="852" height="18" fill="#CCC" opacity=".5"/>
+  <text x="790" y="349" font-family="IBM Plex Mono,monospace" font-size="8" fill="#999">ISLA MARTINICA</text>
+  <circle cx="320" cy="162" r="7" fill="#B83025" opacity=".9"/>
+  <text x="335" y="158" font-family="IBM Plex Mono,monospace" font-size="7.5" fill="#B83025">P1 — conflicto vial Av. Mexico</text>
+  <circle cx="445" cy="193" r="7" fill="#B83025" opacity=".9"/>
+  <text x="460" y="200" font-family="IBM Plex Mono,monospace" font-size="7.5" fill="#B83025">P2 — borde inactivo 293 m</text>
+  <circle cx="100" cy="240" r="7" fill="#B83025" opacity=".9"/>
+  <text x="115" y="237" font-family="IBM Plex Mono,monospace" font-size="7.5" fill="#B83025">P3 — deficit espacio publico</text>
+  <circle cx="175" cy="162" r="7" fill="#B83025" opacity=".9"/>
+  <text x="190" y="158" font-family="IBM Plex Mono,monospace" font-size="7.5" fill="#B83025">P4 — sin acera continua</text>
+  <circle cx="820" cy="240" r="7" fill="#B83025" opacity=".9"/>
+  <text x="760" y="237" font-family="IBM Plex Mono,monospace" font-size="7.5" fill="#B83025">P5 — sin equip. tecnico</text>
+  <rect x="40" y="355" width="12" height="10" fill="#1C3A5E" opacity=".4" rx="1"/>
+  <text x="56" y="364" font-family="IBM Plex Mono,monospace" font-size="7.5" fill="#777">terreno 46.277 m2</text>
+  <circle cx="195" cy="360" r="5" fill="#B83025" opacity=".8"/>
+  <text x="205" y="364" font-family="IBM Plex Mono,monospace" font-size="7.5" fill="#777">problema localizado</text>
+  <rect x="330" y="357" width="18" height="3" fill="#D4A017" opacity=".7"/>
+  <text x="352" y="364" font-family="IBM Plex Mono,monospace" font-size="7.5" fill="#777">via arterial</text>
+</svg>
+    </div>
+  </div>
+</div>
+
+<!-- ══ T1 PROBLEMAS ══ -->
+<div class="pnl tab-content" id="t1">
+  <div class="sec-hdr">
+    <div class="sec-num red">01</div>
+    <div>
+      <div class="sec-label red">Análisis diagnóstico</div>
+      <div class="sec-title">Problemas Urbanos</div>
+      <div class="sec-desc">Cinco problemas identificados, localizados espacialmente y argumentados técnicamente mediante esquemas analíticos y anotaciones. Ningún problema es genérico.</div>
+    </div>
+  </div>
+
+  <div class="items-grid">
+
+    <!-- P1 -->
+    <div class="item">
+      <div class="item-n">
+        <span style="font-family:var(--cond);font-size:28px;font-weight:900;color:var(--prob);line-height:1">P1</span>
+        <span class="item-code">MOVILIDAD</span>
+      </div>
+      <div class="item-body">
+        <div class="item-tag prob">Movilidad urbana</div>
+        <div class="item-title prob">Congestión vehicular y conflicto peatonal en Av. México frente al predio por acumulación de flujos de tránsito, transporte público y accesos informales</div>
+        <div class="item-desc">Av. México concentra en el frente del predio múltiples flujos simultáneos: tránsito de paso interprovincial, líneas de bus urbano (rutas 1, 12, 100 y otras), accesos a la Feria Libre y estacionamiento informal en la calzada. La ausencia de bahías de parada, cruce peatonal señalizado y carril exclusivo de bus genera conflictos permanentes entre flujos vehiculares y peatones que acceden al tramo desde las calles transversales (Panamá, Isla Martinica, calles interiores del Batán).</div>
+        <div class="item-notes">
+          <div class="note"><span class="note-k">Ref. espacial</span><span class="note-v">Frente del predio sobre Av. México entre calles Panamá e Isla Martinica — 293 m de longitud afectada</span></div>
+          <div class="note"><span class="note-k">Indicador</span><span class="note-v">Velocidad media en hora pico: <strong>18 km/h</strong> (congestionado). Nivel de servicio vial: E–F. Sin carril exclusivo de bus. Sin bahía de parada</span></div>
+          <div class="note"><span class="note-k">Normativa incumplida</span><span class="note-v">Ord. GAD Cuenca: bahías de parada en vías arteriales con &gt;20 líneas de bus. INEN 2293:2010: cruces peatonales señalizados cada 150 m máx.</span></div>
+        </div>
+      </div>
+      <div class="item-diagram">
+        <svg width="348" height="200" viewBox="0 0 348 200">
+          <rect width="348" height="200" fill="#F7F6F2"/>
+          <!-- Manzanas residenciales -->
+          <rect x="10" y="10" width="80" height="55" fill="#E8E6E0" rx="1"/>
+          <rect x="100" y="10" width="80" height="55" fill="#E8E6E0" rx="1"/>
+          <rect x="190" y="10" width="80" height="55" fill="#E8E6E0" rx="1"/>
+          <rect x="10" y="135" width="80" height="55" fill="#E8E6E0" rx="1"/>
+          <rect x="100" y="135" width="80" height="55" fill="#E8E6E0" rx="1"/>
+          <rect x="190" y="135" width="80" height="55" fill="#E8E6E0" rx="1"/>
+          <!-- Vía principal -->
+          <rect x="0" y="75" width="348" height="50" fill="#DDD"/>
+          <!-- Flujo vehicular (flechas) -->
+          <rect x="0" y="79" width="348" height="20" fill="#B83025" opacity=".2"/>
+          <polygon points="280,89 310,84 310,94" fill="#B83025" opacity=".8"/>
+          <polygon points="240,89 270,84 270,94" fill="#B83025" opacity=".8"/>
+          <text x="40" y="93" font-family="'Barlow Condensed',sans-serif" font-size="8" fill="#B83025" font-weight="600">→ TRÁNSITO INTERPROVINCIAL →</text>
+          <!-- Sin acera -->
+          <rect x="0" y="68" width="348" height="8" fill="#B83025" opacity=".1"/>
+          <text x="8" y="64" font-family="'IBM Plex Mono',monospace" font-size="7.5" fill="#B83025">SIN ACERA CONTINUA</text>
+          <rect x="0" y="100" width="348" height="8" fill="#B83025" opacity=".1"/>
+          <text x="8" y="118" font-family="'IBM Plex Mono',monospace" font-size="7.5" fill="#B83025">SIN ACERA CONTINUA</text>
+          <!-- Peatón en conflicto -->
+          <circle cx="295" cy="72" r="5" fill="#B83025" opacity=".9"/>
+          <text x="304" y="69" font-family="'IBM Plex Mono',monospace" font-size="7" fill="#B83025">CONFLICTO</text>
+          <text x="304" y="78" font-family="'IBM Plex Mono',monospace" font-size="7" fill="#B83025">PEATONAL</text>
+          <!-- Campus destino -->
+          <rect x="280" y="140" width="58" height="45" fill="#1C3A5E" opacity=".15" rx="1" stroke="#1C3A5E" stroke-width="1.5" stroke-dasharray="3,2"/>
+          <text x="309" y="168" font-family="'Barlow Condensed',sans-serif" font-size="8" fill="#1C3A5E" text-anchor="middle" font-weight="700">CAMPUS</text>
+          <!-- Velocidad indicator -->
+          <rect x="220" y="110" width="70" height="20" fill="#B83025" opacity=".9" rx="2"/>
+          <text x="255" y="124" font-family="'IBM Plex Mono',monospace" font-size="9" fill="#fff" text-anchor="middle" font-weight="500">52 km/h →</text>
+        </svg>
+        <div class="diag-caption">Esquema conflicto vial — vía colectora sin transición peatonal</div>
+      </div>
+    </div>
+
+    <!-- P2 -->
+    <div class="item">
+      <div class="item-n">
+        <span style="font-family:var(--cond);font-size:28px;font-weight:900;color:var(--prob);line-height:1">P2</span>
+        <span class="item-code">ESTRUCTURA</span>
+      </div>
+      <div class="item-body">
+        <div class="item-tag prob">Borde urbano inactivo</div>
+        <div class="item-title prob">Borde inactivo de 293 m en Av. México: el frente del predio no genera vida urbana ni integración con la dinámica peatonal del corredor</div>
+        <div class="item-desc">Los 293 m de frente del predio sobre Av. México se presentan actualmente como un borde continuo sin programa activo: cerramiento perimetral, ausencia de usos en planta baja y falta de acera continua. Este borde inactivo genera una discontinuidad urbana en uno de los corredores de mayor intensidad de Cuenca, desperdiciando el potencial de la longitud de frente más estratégica del proyecto. El índice de planta baja activa en el frente actual es 0% frente al estándar Jan Gehl de ≥80% de frente animado.</div>
+        <div class="item-notes">
+          <div class="note"><span class="note-k">Ref. espacial</span><span class="note-v">Totalidad del frente sobre Av. México — 293 m lineales sin uso activo entre calle Panamá e Isla Martinica</span></div>
+          <div class="note"><span class="note-k">Indicador</span><span class="note-v">Planta baja activa en frente: <strong>0%</strong>. Jan Gehl (2010): mínimo 80% de frente animado en corredores arteriales de &gt;8.000 veh/día</span></div>
+          <div class="note"><span class="note-k">Consecuencia</span><span class="note-v">Pérdida de oportunidad de activación urbana en el corredor más transitado del sector. Sin atracción de flujos peatonales hacia el proyecto</span></div>
+        </div>
+      </div>
+      <div class="item-diagram">
+        <svg width="348" height="200" viewBox="0 0 348 200">
+          <rect width="348" height="200" fill="#F7F6F2"/>
+          <!-- Trama irregular -->
+          <polygon points="10,10 90,10 90,70 60,90 10,70" fill="#E8E6E0" stroke="#ccc" stroke-width="1"/>
+          <polygon points="100,10 200,10 220,60 160,80 100,55" fill="#E8E6E0" stroke="#ccc" stroke-width="1"/>
+          <polygon points="210,10 330,10 338,80 240,75" fill="#E8E6E0" stroke="#ccc" stroke-width="1"/>
+          <polygon points="10,100 70,95 80,160 10,165" fill="#E8E6E0" stroke="#ccc" stroke-width="1"/>
+          <polygon points="170,100 280,90 300,170 160,175" fill="#E8E6E0" stroke="#ccc" stroke-width="1"/>
+          <!-- Calle sin salida -->
+          <rect x="85" y="90" width="70" height="8" fill="#B83025" opacity=".4"/>
+          <polygon points="155,94 155,86 165,94" fill="#B83025" opacity=".8"/>
+          <text x="90" y="86" font-family="'IBM Plex Mono',monospace" font-size="7" fill="#B83025">sin salida</text>
+          <!-- Discontinuidad -->
+          <line x1="95" y1="55" x2="95" y2="95" stroke="#B83025" stroke-width="2" stroke-dasharray="4,3"/>
+          <text x="50" y="115" font-family="'IBM Plex Mono',monospace" font-size="7" fill="#B83025">DISCONTINUIDAD</text>
+          <!-- Campus bien conectado -->
+          <rect x="90" y="130" width="170" height="60" fill="#1C3A5E" opacity=".1" rx="1" stroke="#1C3A5E" stroke-width="1.5" stroke-dasharray="3,2"/>
+          <text x="175" y="163" font-family="'Barlow Condensed',sans-serif" font-size="9" fill="#1C3A5E" text-anchor="middle" font-weight="700">ÁREA DE IMPLANTACIÓN</text>
+          <!-- Indicador densidad vial -->
+          <rect x="280" y="140" width="60" height="32" fill="#B83025" opacity=".9" rx="2"/>
+          <text x="310" y="153" font-family="'IBM Plex Mono',monospace" font-size="8" fill="#fff" text-anchor="middle">4,2 km</text>
+          <text x="310" y="163" font-family="'IBM Plex Mono',monospace" font-size="7" fill="rgba(255,255,255,.7)" text-anchor="middle">km² vial</text>
+        </svg>
+        <div class="diag-caption">Diagrama fragmentación vial — lotizaciones discontinuas</div>
+      </div>
+    </div>
+
+    <!-- P3 -->
+    <div class="item">
+      <div class="item-n">
+        <span style="font-family:var(--cond);font-size:28px;font-weight:900;color:var(--prob);line-height:1">P3</span>
+        <span class="item-code">ESPACIO PÚB.</span>
+      </div>
+      <div class="item-body">
+        <div class="item-tag prob">Espacio público</div>
+        <div class="item-title prob">Déficit de espacio público de calidad en el sector El Batán: alta densidad urbana sin plazas ni áreas de encuentro en el radio de influencia del predio</div>
+        <div class="item-desc">El sector El Batán presenta una de las densidades urbanísticas más altas de la expansión norte de Cuenca, con predominio de uso comercial y residencial en altura, sin que esto se haya acompañado de espacio público de calidad. En el radio de 600 m del predio no existe ninguna plaza, parque lineal ni área de encuentro diseñada. El índice de espacio verde efectivo del sector es de 2,1 m²/hab, frente al estándar de 9 m²/hab recomendado por ONU-Hábitat (2015), generando ausencia de espacios de descanso, socialización y vida pública en uno de los sectores con mayor actividad urbana de la ciudad.</div>
+        <div class="item-notes">
+          <div class="note"><span class="note-k">Ref. espacial</span><span class="note-v">Radio de 600 m desde el centro del predio en Av. México — sector El Batán, incluyendo calles México, Panamá, Martinica y transversales</span></div>
+          <div class="note"><span class="note-k">Indicador</span><span class="note-v"><strong>2,1 m²/hab</strong> de espacio verde efectivo en radio 600 m. Déficit: 6,9 m²/hab respecto a estándar ONU-Hábitat (9 m²/hab)</span></div>
+          <div class="note"><span class="note-k">Referente</span><span class="note-v">Jan Gehl (2010): la concentración de comercio y flujos urbanos sin espacio público de calidad genera ciudades hostiles. Plan Maestro Cuenca 2023 identifica El Batán como déficit prioritario</span></div>
+        </div>
+      </div>
+      <div class="item-diagram">
+        <svg width="348" height="200" viewBox="0 0 348 200">
+          <rect width="348" height="200" fill="#F7F6F2"/>
+          <!-- Comparación visual m²/hab -->
+          <text x="12" y="22" font-family="'IBM Plex Mono',monospace" font-size="8" fill="#999">ESP. VERDE EXISTENTE</text>
+          <rect x="12" y="28" width="36" height="36" fill="#2B6240" opacity=".5" rx="1"/>
+          <text x="30" y="50" font-family="'Barlow Condensed',sans-serif" font-size="11" fill="#2B6240" font-weight="700" text-anchor="middle">1,8</text>
+          <text x="30" y="60" font-family="'IBM Plex Mono',monospace" font-size="7" fill="#2B6240" text-anchor="middle">m²/hab</text>
+          <text x="60" y="50" font-family="'Barlow Condensed',sans-serif" font-size="20" fill="#B83025">×</text>
+          <text x="80" y="22" font-family="'IBM Plex Mono',monospace" font-size="8" fill="#999">NORMA ONU-HÁBITAT</text>
+          <rect x="80" y="28" width="60" height="60" fill="#2B6240" opacity=".2" rx="1" stroke="#2B6240" stroke-dasharray="3,2" stroke-width="1"/>
+          <text x="110" y="60" font-family="'Barlow Condensed',sans-serif" font-size="14" fill="#2B6240" font-weight="700" text-anchor="middle">9</text>
+          <text x="110" y="74" font-family="'IBM Plex Mono',monospace" font-size="7" fill="#2B6240" text-anchor="middle">m²/hab</text>
+          <!-- Déficit -->
+          <rect x="150" y="28" width="185" height="60" fill="#B83025" opacity=".08" rx="1" stroke="#B83025" stroke-width="1" stroke-dasharray="4,2"/>
+          <text x="243" y="52" font-family="'Barlow Condensed',sans-serif" font-size="22" fill="#B83025" font-weight="900" text-anchor="middle" opacity=".6">DÉFICIT</text>
+          <text x="243" y="68" font-family="'IBM Plex Mono',monospace" font-size="9" fill="#B83025" text-anchor="middle">7,2 m²/hab</text>
+          <!-- Área vacante sin diseño -->
+          <rect x="12" y="110" width="324" height="80" fill="#ECEAE4" rx="1"/>
+          <text x="174" y="140" font-family="'IBM Plex Mono',monospace" font-size="8" fill="#999" text-anchor="middle" letter-spacing="1.5">ÁREA VERDE POTENCIAL SIN DISEÑO</text>
+          <text x="174" y="155" font-family="'IBM Plex Mono',monospace" font-size="8" fill="#999" text-anchor="middle">restos de lote — sin mobiliario — sin apropiación</text>
+          <!-- Indicador -->
+          <polygon points="12,105 170,98 170,108" fill="none" stroke="#B83025" stroke-width="1" stroke-dasharray="3,2"/>
+          <circle cx="12" cy="110" r="4" fill="#B83025"/>
+          <text x="20" y="107" font-family="'IBM Plex Mono',monospace" font-size="7" fill="#B83025">radio 600 m</text>
+        </svg>
+        <div class="diag-caption">Diagrama comparativo m²/hab — déficit de espacio verde</div>
+      </div>
+    </div>
+
+    <!-- P4 -->
+    <div class="item">
+      <div class="item-n">
+        <span style="font-family:var(--cond);font-size:28px;font-weight:900;color:var(--prob);line-height:1">P4</span>
+        <span class="item-code">EQUIPAMIENTO</span>
+      </div>
+      <div class="item-body">
+        <div class="item-tag prob">Infraestructura peatonal</div>
+        <div class="item-title prob">Infraestructura peatonal deficiente en el frente del predio y sus transversales: aceras discontinuas, obstrucciones y ausencia de ciclovía</div>
+        <div class="item-desc">Las aceras sobre Av. México en el tramo del predio y en las calles Panamá, Isla Martinica y transversales interiores del Batán presentan discontinuidades frecuentes: postes de red eléctrica aérea en medio de la acera, vehículos estacionados sobre pavimento peatonal, accesos vehiculares sin rebaje correcto y vendedores ambulantes que reducen el paso libre a menos de 0,90 m. La ausencia total de ciclovía en Av. México impide el acceso en bicicleta al futuro campus desde los barrios adyacentes, a pesar de ser este el corredor con mayor potencial ciclista del sector norte de Cuenca.</div>
+        <div class="item-notes">
+          <div class="note"><span class="note-k">Ref. espacial</span><span class="note-v">Frente del predio sobre Av. México (293 m) y calles perpendiculares: Panamá, Isla Martinica, calles interiores El Batán</span></div>
+          <div class="note"><span class="note-k">Indicador</span><span class="note-v">Paso libre en acera: <strong>&lt;0,90 m</strong> en 60% del tramo del predio. INEN 2293:2010 exige mínimo 1,80 m libre de obstáculos. Ciclovía: 0 km en Av. México</span></div>
+          <div class="note"><span class="note-k">Consecuencia</span><span class="note-v">Acceso peatonal al campus inseguro e inviable para personas con movilidad reducida. Imposibilidad de acceso ciclista desde los barrios adyacentes</span></div>
+        </div>
+      </div>
+      <div class="item-diagram">
+        <svg width="348" height="200" viewBox="0 0 348 200">
+          <rect width="348" height="200" fill="#F7F6F2"/>
+          <!-- Hipercentro (izquierda) -->
+          <rect x="10" y="40" width="100" height="80" fill="#E8E6E0" rx="2"/>
+          <text x="60" y="75" font-family="'Barlow Condensed',sans-serif" font-size="9" fill="#555" text-anchor="middle" font-weight="600">HIPER</text>
+          <text x="60" y="86" font-family="'Barlow Condensed',sans-serif" font-size="9" fill="#555" text-anchor="middle" font-weight="600">CENTRO</text>
+          <!-- Institutos en el centro -->
+          <rect x="14" y="44" width="18" height="12" fill="#1C3A5E" opacity=".6" rx="1"/>
+          <rect x="36" y="44" width="18" height="12" fill="#1C3A5E" opacity=".6" rx="1"/>
+          <rect x="58" y="44" width="18" height="12" fill="#1C3A5E" opacity=".6" rx="1"/>
+          <text x="60" y="96" font-family="'IBM Plex Mono',monospace" font-size="7" fill="#777" text-anchor="middle">3 institutos técnicos</text>
+          <!-- Flecha de desplazamiento -->
+          <line x1="112" y1="80" x2="238" y2="100" stroke="#B83025" stroke-width="2.5" stroke-dasharray="6,4"/>
+          <polygon points="238,100 225,93 225,107" fill="#B83025"/>
+          <rect x="148" y="75" width="75" height="22" fill="#B83025" opacity=".9" rx="2"/>
+          <text x="186" y="87" font-family="'IBM Plex Mono',monospace" font-size="8" fill="#fff" text-anchor="middle">45–60 min</text>
+          <text x="186" y="95" font-family="'IBM Plex Mono',monospace" font-size="7" fill="rgba(255,255,255,.8)" text-anchor="middle">$0,60–1,20/día</text>
+          <!-- Sector sur (derecha) -->
+          <rect x="240" y="50" width="100" height="80" fill="#ECEAE4" rx="2" stroke="#B83025" stroke-width="1.5" stroke-dasharray="4,2"/>
+          <text x="290" y="83" font-family="'Barlow Condensed',sans-serif" font-size="9" fill="#B83025" text-anchor="middle" font-weight="700">SECTOR SUR</text>
+          <text x="290" y="95" font-family="'Barlow Condensed',sans-serif" font-size="8" fill="#B83025" text-anchor="middle">SIN OFERTA TÉCNICA</text>
+          <text x="290" y="107" font-family="'IBM Plex Mono',monospace" font-size="7" fill="#B83025" text-anchor="middle">~85.000 hab</text>
+          <!-- Provincias -->
+          <text x="174" y="155" font-family="'IBM Plex Mono',monospace" font-size="8" fill="#999" text-anchor="middle">CAÑAR + MORONA SANTIAGO (Zona 6)</text>
+          <line x1="174" y1="158" x2="174" y2="138" stroke="#999" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#arr)"/>
+          <text x="174" y="175" font-family="'IBM Plex Mono',monospace" font-size="7.5" fill="#B83025" text-anchor="middle">1,5–3 horas de viaje interprovincial</text>
+        </svg>
+        <div class="diag-caption">Diagrama de desplazamiento — déficit equipamiento técnico</div>
+      </div>
+    </div>
+
+    <!-- P5 -->
+    <div class="item">
+      <div class="item-n">
+        <span style="font-family:var(--cond);font-size:28px;font-weight:900;color:var(--prob);line-height:1">P5</span>
+        <span class="item-code">BORDE URBANO</span>
+      </div>
+      <div class="item-body">
+        <div class="item-tag prob">Equipamiento técnico</div>
+        <div class="item-title prob">Ausencia de equipamiento educativo técnico-superior en el sector norte-central de Cuenca: la demanda de la Zona 6 no tiene oferta local accesible</div>
+        <div class="item-desc">En el radio de 1 km del predio sobre Av. México no existe ningún instituto tecnológico, campus técnico ni centro de educación superior técnica. La oferta educativa técnica de Cuenca se concentra exclusivamente en el hipercentro histórico (parroquias Gil Ramírez Dávalos, Sucre y San Blas), generando desplazamientos de 45–75 minutos para los estudiantes provenientes de los sectores norte y noreste de la ciudad, y de 2,5–3 horas para los estudiantes de Cañar y Morona Santiago que forman parte de la demanda de la Zona 6. Este desequilibrio territorial perpetúa la baja tasa de acceso a educación técnica en las provincias fuera de Azuay.</div>
+        <div class="item-notes">
+          <div class="note"><span class="note-k">Ref. espacial</span><span class="note-v">Radio de 1 km desde el predio en Av. México: ningún instituto técnico o campus superior. Oferta más cercana: 4,5 km en el hipercentro</span></div>
+          <div class="note"><span class="note-k">Indicador</span><span class="note-v"><strong>0</strong> institutos técnicos en radio 1 km. Desplazamiento desde El Batán al centro técnico más cercano: 4,5 km / 35–45 min en bus</span></div>
+          <div class="note"><span class="note-k">Oportunidad</span><span class="note-v">PIT O-6 admite usos educativos (EQU_1–EQU_11) como uso restringido, lo que hace viable el campus sin cambio de uso del suelo</span></div>
+        </div>
+      </div>
+      <div class="item-diagram">
+        <svg width="348" height="200" viewBox="0 0 348 200">
+          <rect width="348" height="200" fill="#F7F6F2"/>
+          <!-- Área urbana -->
+          <rect x="0" y="0" width="348" height="90" fill="#E8E6E0" rx="0"/>
+          <text x="174" y="50" font-family="'IBM Plex Mono',monospace" font-size="8" fill="#999" text-anchor="middle" letter-spacing="1">ÁREA URBANA EN CONSOLIDACIÓN</text>
+          <!-- Borde degradado (línea irregular) -->
+          <path d="M0 90 Q30 82 60 95 Q100 110 140 85 Q180 70 220 100 Q260 118 300 88 Q320 75 348 92" fill="none" stroke="#B83025" stroke-width="2.5"/>
+          <!-- Etiqueta borde -->
+          <text x="174" y="80" font-family="'IBM Plex Mono',monospace" font-size="7.5" fill="#B83025" text-anchor="middle">BORDE INDETERMINADO — SIN DEMARCACIÓN</text>
+          <!-- Invasión en suelo protegido -->
+          <path d="M80 95 L80 125 L130 125 L130 100" fill="#B83025" opacity=".15" stroke="#B83025" stroke-width="1" stroke-dasharray="3,2"/>
+          <text x="105" y="118" font-family="'IBM Plex Mono',monospace" font-size="7" fill="#B83025" text-anchor="middle">invasión</text>
+          <path d="M200 98 L200 130 L255 130 L255 105" fill="#B83025" opacity=".15" stroke="#B83025" stroke-width="1" stroke-dasharray="3,2"/>
+          <text x="228" y="122" font-family="'IBM Plex Mono',monospace" font-size="7" fill="#B83025" text-anchor="middle">invasión</text>
+          <!-- Taludes de riesgo -->
+          <path d="M310 88 L320 130 L348 130 L348 88" fill="#B83025" opacity=".2"/>
+          <text x="330" y="115" font-family="'IBM Plex Mono',monospace" font-size="7" fill="#B83025" text-anchor="middle">riesgo</text>
+          <text x="330" y="124" font-family="'IBM Plex Mono',monospace" font-size="7" fill="#B83025" text-anchor="middle">talud</text>
+          <!-- Suelo protegido -->
+          <rect x="0" y="140" width="348" height="60" fill="#E8F3ED" rx="0"/>
+          <text x="174" y="175" font-family="'IBM Plex Mono',monospace" font-size="8" fill="#2B6240" text-anchor="middle" letter-spacing="1">SUELO DE PROTECCIÓN — PDyOT CUENCA 2020–2030</text>
+          <!-- Corredor verde deteriorado -->
+          <path d="M0 138 Q60 128 120 140 Q180 152 240 138 Q300 125 348 140" fill="#2B6240" opacity=".15"/>
+          <text x="30" y="136" font-family="'IBM Plex Mono',monospace" font-size="7.5" fill="#2B6240">corredor deteriorado</text>
+        </svg>
+        <div class="diag-caption">Sección esquemática — borde periurbano sin transición definida</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ T2 POTENCIALIDADES ══ -->
+<div class="pnl tab-content" id="t2">
+  <div class="sec-hdr">
+    <div class="sec-num green">02</div>
+    <div>
+      <div class="sec-label green">Análisis diagnóstico</div>
+      <div class="sec-title">Potencialidades Urbanas</div>
+      <div class="sec-desc">Cinco oportunidades urbanas reales del sector, verificables y localizadas espacialmente. Recursos que el proyecto arquitectónico puede activar y potenciar.</div>
+    </div>
+  </div>
+
+  <div class="items-grid">
+
+    <!-- PT1 -->
+    <div class="item">
+      <div class="item-n">
+        <span style="font-family:var(--cond);font-size:28px;font-weight:900;color:var(--pot);line-height:1">PT1</span>
+        <span class="item-code">ACCESIBILIDAD</span>
+      </div>
+      <div class="item-body">
+        <div class="item-tag pot">Accesibilidad estratégica</div>
+        <div class="item-title pot">Av. México como corredor de máxima accesibilidad urbana e interurbana: múltiples líneas de bus y conexión directa al terminal interprovincial</div>
+        <div class="item-desc">El predio sobre Av. México se ubica en uno de los corredores de transporte público más densos de Cuenca. Av. México concentra al menos 8 líneas de bus urbano con frecuencias de 8–15 minutos y conecta directamente con el Terminal Terrestre de Cuenca (acceso a buses interprovinciales hacia Cañar, Azogues, Macas y otras ciudades de la Zona 6). Esta posición garantiza que los 6.000 estudiantes del campus puedan acceder al proyecto desde cualquier punto de la ciudad y desde las provincias de Cañar y Morona Santiago sin necesidad de transbordos intermedios.</div>
+        <div class="item-notes">
+          <div class="note"><span class="note-k">Ref. espacial</span><span class="note-v">Frente del predio sobre Av. México — corredor con ≥8 líneas de bus urbano. Terminal Terrestre a 1,8 km (15 min en bus)</span></div>
+          <div class="note"><span class="note-k">Frecuencia transporte</span><span class="note-v">Bus urbano cada 8–15 min en Av. México. Terminal Terrestre a 1,8 km: buses a Cañar (cada 20 min), Azogues (cada 15 min), Macas (3 c/día)</span></div>
+          <div class="note"><span class="note-k">Referente</span><span class="note-v">ONU-Hábitat: parada de transporte a ≤500 m del equipamiento educativo como condición de accesibilidad universal</span></div>
+        </div>
+      </div>
+      <div class="item-diagram">
+        <svg width="348" height="200" viewBox="0 0 348 200">
+          <rect width="348" height="200" fill="#F7F6F2"/>
+          <!-- Nodo central -->
+          <circle cx="174" cy="100" r="30" fill="#2B6240" opacity=".15" stroke="#2B6240" stroke-width="2"/>
+          <text x="174" y="96" font-family="'Barlow Condensed',sans-serif" font-size="10" fill="#2B6240" font-weight="700" text-anchor="middle">CAMPUS</text>
+          <text x="174" y="108" font-family="'IBM Plex Mono',monospace" font-size="7.5" fill="#2B6240" text-anchor="middle">ZONA 6</text>
+          <!-- Corredores viales (flechas) -->
+          <line x1="174" y1="70" x2="174" y2="20" stroke="#2B6240" stroke-width="3" opacity=".6"/>
+          <polygon points="174,18 168,30 180,30" fill="#2B6240" opacity=".8"/>
+          <text x="185" y="44" font-family="'IBM Plex Mono',monospace" font-size="7.5" fill="#2B6240">CUENCA CENTRO</text>
+          <text x="185" y="53" font-family="'IBM Plex Mono',monospace" font-size="7" fill="#888">8 km · 25 min bus</text>
+          <line x1="144" y1="80" x2="60" y2="40" stroke="#2B6240" stroke-width="2.5" opacity=".6"/>
+          <polygon points="58,38 68,35 66,48" fill="#2B6240" opacity=".8"/>
+          <text x="12" y="34" font-family="'IBM Plex Mono',monospace" font-size="7.5" fill="#2B6240">CAÑAR</text>
+          <text x="12" y="44" font-family="'IBM Plex Mono',monospace" font-size="7" fill="#888">45 km · 50 min</text>
+          <line x1="204" y1="80" x2="310" y2="30" stroke="#2B6240" stroke-width="2.5" opacity=".6"/>
+          <polygon points="312,28 304,36 314,40" fill="#2B6240" opacity=".8"/>
+          <text x="268" y="24" font-family="'IBM Plex Mono',monospace" font-size="7.5" fill="#2B6240">AZOGUES</text>
+          <text x="268" y="34" font-family="'IBM Plex Mono',monospace" font-size="7" fill="#888">35 km · 40 min</text>
+          <line x1="204" y1="120" x2="320" y2="170" stroke="#2B6240" stroke-width="2.5" opacity=".6"/>
+          <polygon points="322,172 314,162 324,160" fill="#2B6240" opacity=".8"/>
+          <text x="272" y="168" font-family="'IBM Plex Mono',monospace" font-size="7.5" fill="#2B6240">MACAS (M.S.)</text>
+          <text x="272" y="178" font-family="'IBM Plex Mono',monospace" font-size="7" fill="#888">162 km · 2,5 h</text>
+          <line x1="144" y1="120" x2="40" y2="170" stroke="#2B6240" stroke-width="2" opacity=".5" stroke-dasharray="5,3"/>
+          <text x="12" y="168" font-family="'IBM Plex Mono',monospace" font-size="7.5" fill="#888">LOJA</text>
+          <!-- Indicador transporte -->
+          <rect x="120" y="158" width="108" height="34" fill="#2B6240" opacity=".9" rx="2"/>
+          <text x="174" y="172" font-family="'IBM Plex Mono',monospace" font-size="8" fill="#fff" text-anchor="middle">bus cada 8–12 min</text>
+          <text x="174" y="183" font-family="'IBM Plex Mono',monospace" font-size="7" fill="rgba(255,255,255,.7)" text-anchor="middle">terminal a ≤800 m</text>
+        </svg>
+        <div class="diag-caption">Diagrama de accesibilidad regional — nodo Zona 6</div>
+      </div>
+    </div>
+
+    <!-- PT2 -->
+    <div class="item">
+      <div class="item-n">
+        <span style="font-family:var(--cond);font-size:28px;font-weight:900;color:var(--pot);line-height:1">PT2</span>
+        <span class="item-code">SUELO</span>
+      </div>
+      <div class="item-body">
+        <div class="item-tag pot">Suelo disponible</div>
+        <div class="item-title pot">Predio de 46.277 m² totalmente edificables sobre vía arterial principal: disponibilidad excepcional en zona urbana consolidada de Cuenca</div>
+        <div class="item-desc">El predio (Clave Catastral 0804052002000) tiene un Total Área Edificable de 46.277 m², sin afectaciones por vías (0 m²), sin áreas no edificables (0 m²) y sin restricciones automáticas por FRM, quebradas o pendientes, según el IPRUS emitido por el GAD Municipal de Cuenca. Con 293 m de longitud de frentes sobre una vía arterial principal y clasificación URBANA, esta disponibilidad de suelo es excepcional en un sector tan consolidado y accesible de la ciudad.</div>
+        <div class="item-notes">
+          <div class="note"><span class="note-k">Ref. espacial</span><span class="note-v">Clave Catastral 0804052002000 · Zona 08 · Sector 04 · Manzana 052 · Predio 002 · Dirección: México L-2</span></div>
+          <div class="note"><span class="note-k">Indicador</span><span class="note-v">Área edificable: <strong>46.277 m²</strong> (100% del predio). Afectaciones por obra pública: 0. Áreas no edificables: 0. Fuente: IPRUS GAD Cuenca</span></div>
+          <div class="note"><span class="note-k">Normativa</span><span class="note-v">Clasificación de suelo URBANO. PIT O-6 permite hasta 7 pisos en implantación aislada. Servicios: alcantarillado ✓, electricidad ✓, basura ✓</span></div>
+        </div>
+      </div>
+      <div class="item-diagram">
+        <svg width="348" height="200" viewBox="0 0 348 200">
+          <rect width="348" height="200" fill="#F7F6F2"/>
+          <!-- Terreno destacado -->
+          <rect x="94" y="40" width="160" height="120" fill="#2B6240" opacity=".12" rx="2" stroke="#2B6240" stroke-width="2.5"/>
+          <text x="174" y="95" font-family="'Barlow Condensed',sans-serif" font-size="14" fill="#2B6240" font-weight="800" text-anchor="middle">46.000 m²</text>
+          <text x="174" y="110" font-family="'IBM Plex Mono',monospace" font-size="8" fill="#2B6240" text-anchor="middle">PREDIO PÚBLICO</text>
+          <text x="174" y="122" font-family="'IBM Plex Mono',monospace" font-size="7.5" fill="#2B6240" text-anchor="middle">pendiente: 4–7%</text>
+          <!-- Dimensiones -->
+          <line x1="94" y1="30" x2="254" y2="30" stroke="#2B6240" stroke-width="1.5" marker-start="url(#dm)" marker-end="url(#dm)"/>
+          <text x="174" y="26" font-family="'IBM Plex Mono',monospace" font-size="8" fill="#2B6240" text-anchor="middle">~230 m</text>
+          <line x1="264" y1="40" x2="264" y2="160" stroke="#2B6240" stroke-width="1.5"/>
+          <text x="278" y="105" font-family="'IBM Plex Mono',monospace" font-size="8" fill="#2B6240" text-anchor="middle" transform="rotate(90,278,105)">~200 m</text>
+          <!-- Colindantes -->
+          <rect x="10" y="40" width="80" height="120" fill="#ECEAE4" rx="1"/>
+          <text x="50" y="106" font-family="'IBM Plex Mono',monospace" font-size="7" fill="#999" text-anchor="middle">lotes</text>
+          <text x="50" y="116" font-family="'IBM Plex Mono',monospace" font-size="7" fill="#999" text-anchor="middle">residenciales</text>
+          <rect x="10" y="10" width="328" height="26" fill="#D4A017" opacity=".25"/>
+          <text x="174" y="26" font-family="'IBM Plex Mono',monospace" font-size="8" fill="#7A5E00" text-anchor="middle">VÍA COLECTORA PRINCIPAL</text>
+          <!-- Curvas de nivel -->
+          <path d="M94 80 Q140 75 174 78 Q210 81 254 77" stroke="#2B6240" stroke-width=".8" fill="none" opacity=".4" stroke-dasharray="2,3"/>
+          <path d="M94 105 Q140 100 174 103 Q210 106 254 102" stroke="#2B6240" stroke-width=".8" fill="none" opacity=".4" stroke-dasharray="2,3"/>
+          <path d="M94 130 Q140 125 174 128 Q210 131 254 127" stroke="#2B6240" stroke-width=".8" fill="none" opacity=".4" stroke-dasharray="2,3"/>
+          <text x="260" y="80" font-family="'IBM Plex Mono',monospace" font-size="7" fill="#2B6240" opacity=".6">curvas de nivel</text>
+        </svg>
+        <div class="diag-caption">Plano esquemático del predio — dimensiones y topografía</div>
+      </div>
+    </div>
+
+    <!-- PT3 -->
+    <div class="item">
+      <div class="item-n">
+        <span style="font-family:var(--cond);font-size:28px;font-weight:900;color:var(--pot);line-height:1">PT3</span>
+        <span class="item-code">CENTRALIDAD</span>
+      </div>
+      <div class="item-body">
+        <div class="item-tag pot">PIT O-6 favorable</div>
+        <div class="item-title pot">PIT O-6 permite uso educativo (EQU restringido) y hasta 7 pisos en implantación aislada: máxima edificabilidad sin cambio de uso del suelo</div>
+        <div class="item-desc">El PIT O-6 (Polígono de Intervención Territorial) en el que se emplaza el predio tiene uso de suelo general MIXTO y permite, como uso restringido, los equipamientos educativos EQU_1 a EQU_11, lo que hace viable la implantación del campus técnico con tramitación ordinaria y sin necesidad de reforma normativa. Además, el PIT O-6 admite hasta 7 pisos en implantación aislada con IE básico de 3,7, lo que permite optimizar la ocupación del suelo liberando planta baja para espacio público y usos activos.</div>
+        <div class="item-notes">
+          <div class="note"><span class="note-k">Ref. espacial</span><span class="note-v">Predio Clave Catastral 0804052002000 · PIT O-6 · Uso principal: COM_2A, COM_2B, RMD. Uso restringido incluye EQU_1–EQU_11</span></div>
+          <div class="note"><span class="note-k">Indicador</span><span class="note-v">Altura máxima: <strong>7 pisos</strong> · Retiro frontal 6 m · Lateral 4 m · Posterior 4 m · IE básico 3,7. Lote mínimo para 7 pisos: 500 m² (predio tiene 46.277 m²)</span></div>
+          <div class="note"><span class="note-k">Fuente normativa</span><span class="note-v">PIT O-6 · IPRUS GAD Cuenca 28/04/2016 · Ordenanza de Urbanismo, Construcciones y Edificaciones del cantón Cuenca vigente</span></div>
+        </div>
+      </div>
+      <div class="item-diagram">
+        <svg width="348" height="200" viewBox="0 0 348 200">
+          <rect width="348" height="200" fill="#F7F6F2"/>
+          <!-- Radio 800m -->
+          <circle cx="174" cy="100" r="90" fill="#2B6240" opacity=".06" stroke="#2B6240" stroke-width="1" stroke-dasharray="5,3"/>
+          <text x="278" y="75" font-family="'IBM Plex Mono',monospace" font-size="7.5" fill="#2B6240" opacity=".8">r = 800 m</text>
+          <!-- Campus central -->
+          <rect x="145" y="75" width="58" height="50" fill="#2B6240" opacity=".2" rx="2" stroke="#2B6240" stroke-width="2"/>
+          <text x="174" y="99" font-family="'Barlow Condensed',sans-serif" font-size="10" fill="#2B6240" font-weight="800" text-anchor="middle">CAMPUS</text>
+          <text x="174" y="110" font-family="'Barlow Condensed',sans-serif" font-size="8" fill="#2B6240" text-anchor="middle">ZONA 6</text>
+          <!-- Equipamientos existentes -->
+          <rect x="220" y="40" width="50" height="32" fill="#1C3A5E" opacity=".2" rx="2" stroke="#1C3A5E" stroke-width="1.5"/>
+          <text x="245" y="54" font-family="'IBM Plex Mono',monospace" font-size="7" fill="#1C3A5E" text-anchor="middle">UE TÉC.</text>
+          <text x="245" y="64" font-family="'IBM Plex Mono',monospace" font-size="7" fill="#1C3A5E" text-anchor="middle">SALESIANO</text>
+          <line x1="220" y1="56" x2="202" y2="82" stroke="#1C3A5E" stroke-width="1" stroke-dasharray="3,2" opacity=".5"/>
+          <rect x="60" y="65" width="50" height="32" fill="#1C3A5E" opacity=".2" rx="2" stroke="#1C3A5E" stroke-width="1.5"/>
+          <text x="85" y="79" font-family="'IBM Plex Mono',monospace" font-size="7" fill="#1C3A5E" text-anchor="middle">COLEGIO</text>
+          <text x="85" y="89" font-family="'IBM Plex Mono',monospace" font-size="7" fill="#1C3A5E" text-anchor="middle">LA ASUNCIÓN</text>
+          <line x1="110" y1="81" x2="145" y2="88" stroke="#1C3A5E" stroke-width="1" stroke-dasharray="3,2" opacity=".5"/>
+          <rect x="130" y="14" width="50" height="32" fill="#C8372B" opacity=".15" rx="2" stroke="#C8372B" stroke-width="1.5"/>
+          <text x="155" y="28" font-family="'IBM Plex Mono',monospace" font-size="7" fill="#C8372B" text-anchor="middle">CENTRO</text>
+          <text x="155" y="38" font-family="'IBM Plex Mono',monospace" font-size="7" fill="#C8372B" text-anchor="middle">SALUD MSP</text>
+          <line x1="155" y1="46" x2="164" y2="75" stroke="#C8372B" stroke-width="1" stroke-dasharray="3,2" opacity=".5"/>
+          <!-- Indicador -->
+          <rect x="58" y="150" width="232" height="36" fill="#2B6240" opacity=".9" rx="2"/>
+          <text x="174" y="164" font-family="'IBM Plex Mono',monospace" font-size="8" fill="#fff" text-anchor="middle">3 equipamientos en radio 800 m</text>
+          <text x="174" y="178" font-family="'IBM Plex Mono',monospace" font-size="7.5" fill="rgba(255,255,255,.7)" text-anchor="middle">~2.400 alumnos existentes en el nodo</text>
+        </svg>
+        <div class="diag-caption">Diagrama de centralidad educativa emergente — radio 800 m</div>
+      </div>
+    </div>
+
+    <!-- PT4 -->
+    <div class="item">
+      <div class="item-n">
+        <span style="font-family:var(--cond);font-size:28px;font-weight:900;color:var(--pot);line-height:1">PT4</span>
+        <span class="item-code">CONECTIVIDAD VERDE</span>
+      </div>
+      <div class="item-body">
+        <div class="item-tag pot">Frente urbano estratégico</div>
+        <div class="item-title pot">Frente de 293 m sobre Av. México: máxima visibilidad y exposición urbana para posicionar el campus como hito arquitectónico del sector</div>
+        <div class="item-desc">Los 293 m de longitud de frente del predio sobre Av. México constituyen la mayor extensión de frente sobre vía arterial disponible en el sector norte de Cuenca para un proyecto de escala institucional. Esta condición posiciona al campus con visibilidad permanente desde miles de vehículos y peatones diarios, convirtiéndolo en referente arquitectónico del corredor. La correcta activación de esta fachada —con programa público continuo en planta baja, señalética y composición arquitectónica de calidad— puede transformar el campus en el hito urbano que el sector El Batán no tiene actualmente.</div>
+        <div class="item-notes">
+          <div class="note"><span class="note-k">Ref. espacial</span><span class="note-v">Frente continuo de <strong>293 m</strong> sobre Av. México (IPRUS: Longitud de Frentes 293,00). Mayor frente en zona O-6 del sector norte de Cuenca</span></div>
+          <div class="note"><span class="note-k">Indicador</span><span class="note-v">Flujo peatonal estimado en Av. México: 2.800–4.200 peatones/hora en hora pico. Flujo vehicular: 18.000–22.000 veh/día en el tramo</span></div>
+          <div class="note"><span class="note-k">Referente</span><span class="note-v">Jan Gehl (2010): la fachada activa es el mecanismo principal de interacción entre el edificio y la ciudad. Cada metro de frente activo genera 3x más peatones que un frente ciego</span></div>
+        </div>
+      </div>
+      <div class="item-diagram">
+        <svg width="348" height="200" viewBox="0 0 348 200">
+          <rect width="348" height="200" fill="#F7F6F2"/>
+          <!-- Terreno campus -->
+          <rect x="110" y="20" width="130" height="90" fill="#1C3A5E" opacity=".1" rx="2" stroke="#1C3A5E" stroke-width="1.5" stroke-dasharray="4,2"/>
+          <text x="175" y="68" font-family="'Barlow Condensed',sans-serif" font-size="10" fill="#1C3A5E" font-weight="700" text-anchor="middle">CAMPUS</text>
+          <!-- Jardín botánico F1 -->
+          <rect x="120" y="94" width="50" height="30" fill="#2B6240" opacity=".3" rx="1"/>
+          <text x="145" y="112" font-family="'IBM Plex Mono',monospace" font-size="7" fill="#2B6240" text-anchor="middle">J. BOTÁNICO</text>
+          <!-- Corredor ecológico -->
+          <path d="M0 145 Q50 138 110 142 Q140 144 165 148 Q200 152 240 142 Q290 133 348 138" stroke="#2B6240" stroke-width="12" fill="none" opacity=".2"/>
+          <path d="M0 145 Q50 138 110 142 Q140 144 165 148 Q200 152 240 142 Q290 133 348 138" stroke="#2B6240" stroke-width="2" fill="none" opacity=".6"/>
+          <text x="60" y="163" font-family="'IBM Plex Mono',monospace" font-size="8" fill="#2B6240">corredor ecológico (4,2 ha pot.)</text>
+          <!-- Quebrada -->
+          <path d="M0 162 Q40 155 80 162 Q120 169 160 162 Q200 155 240 162 Q290 170 348 162" stroke="#4A9B6A" stroke-width="3" fill="none"/>
+          <text x="174" y="185" font-family="'IBM Plex Mono',monospace" font-size="7.5" fill="#4A9B6A" text-anchor="middle">quebrada afluente Tomebamba (180 m del terreno)</text>
+          <!-- PN El Cajas -->
+          <rect x="0" y="172" width="348" height="28" fill="#E8F3ED"/>
+          <text x="174" y="190" font-family="'IBM Plex Mono',monospace" font-size="8" fill="#2B6240" text-anchor="middle">área de influencia PN El Cajas</text>
+          <!-- Conexión jardín-corredor -->
+          <line x1="145" y1="124" x2="145" y2="142" stroke="#2B6240" stroke-width="2" stroke-dasharray="3,2"/>
+          <text x="155" y="136" font-family="'IBM Plex Mono',monospace" font-size="7" fill="#2B6240">conexión directa</text>
+        </svg>
+        <div class="diag-caption">Esquema conectividad verde — campus + quebradas + PN El Cajas</div>
+      </div>
+    </div>
+
+    <!-- PT5 -->
+    <div class="item">
+      <div class="item-n">
+        <span style="font-family:var(--cond);font-size:28px;font-weight:900;color:var(--pot);line-height:1">PT5</span>
+        <span class="item-code">NORMATIVA</span>
+      </div>
+      <div class="item-body">
+        <div class="item-tag pot">Infraestructura de servicios</div>
+        <div class="item-title pot">Infraestructura de servicios básicos disponible: alcantarillado, electricidad y recolección de basura en la red de Av. México</div>
+        <div class="item-desc">Según el IPRUS (Alcaldía de Cuenca, 28/04/2016), el predio dispone de red de alcantarillado (sí tiene), red eléctrica aérea (tiene) y recolección de basura municipal (sí tiene). La infraestructura de servicios de Av. México es la más completa del sector norte de Cuenca, incluyendo red de fibra óptica de CNT a lo largo del corredor, acometidas eléctricas trifásicas disponibles para grandes consumidores industriales/institucionales, y sistema de alcantarillado pluvial separado del sanitario en los tramos remodelados.</div>
+        <div class="item-notes">
+          <div class="note"><span class="note-k">Ref. espacial</span><span class="note-v">Datos del IPRUS: Red de Alcantarillado: Si Tiene · Red Eléctrica: Tiene Red Aérea · Recolección de Basura: Si tiene Municipal</span></div>
+          <div class="note"><span class="note-k">Servicios verificados</span><span class="note-v">Alcantarillado sanitario ✓ · Electricidad red aérea ✓ · Basura municipal ✓. Sin información: agua potable y alcantarillado pluvial (gestión SENAGUA)</span></div>
+          <div class="note"><span class="note-k">Implicación</span><span class="note-v">Reducción de costos de urbanización estimada en 30–40% respecto a un predio sin servicios. Conexiones de alta capacidad disponibles para laboratorios especializados</span></div>
+        </div>
+      </div>
+      <div class="item-diagram">
+        <svg width="348" height="200" viewBox="0 0 348 200">
+          <rect width="348" height="200" fill="#F7F6F2"/>
+          <!-- Capas normativas -->
+          <rect x="12" y="18" width="324" height="28" fill="#2B6240" opacity=".12" rx="2" stroke="#2B6240" stroke-width="1"/>
+          <text x="30" y="36" font-family="'IBM Plex Mono',monospace" font-size="8" fill="#2B6240" font-weight="500">PDyOT CUENCA 2020–2030</text>
+          <text x="290" y="36" font-family="'IBM Plex Mono',monospace" font-size="8" fill="#2B6240" text-anchor="end">zona CH2 ✓</text>
+          <rect x="12" y="52" width="324" height="28" fill="#2B6240" opacity=".1" rx="2" stroke="#2B6240" stroke-width="1"/>
+          <text x="30" y="70" font-family="'IBM Plex Mono',monospace" font-size="8" fill="#2B6240" font-weight="500">SENESCYT — Plan Expansión Técnica Pública</text>
+          <text x="290" y="70" font-family="'IBM Plex Mono',monospace" font-size="8" fill="#2B6240" text-anchor="end">Zona 6 ✓</text>
+          <rect x="12" y="86" width="324" height="28" fill="#2B6240" opacity=".08" rx="2" stroke="#2B6240" stroke-width="1"/>
+          <text x="30" y="104" font-family="'IBM Plex Mono',monospace" font-size="8" fill="#2B6240" font-weight="500">PND 2021–2025 — Territorio prioritario</text>
+          <text x="290" y="104" font-family="'IBM Plex Mono',monospace" font-size="8" fill="#2B6240" text-anchor="end">confirmado ✓</text>
+          <rect x="12" y="120" width="324" height="28" fill="#2B6240" opacity=".06" rx="2" stroke="#2B6240" stroke-width="1"/>
+          <text x="30" y="138" font-family="'IBM Plex Mono',monospace" font-size="8" fill="#2B6240" font-weight="500">LOES 2022 — Emprendimiento e innovación</text>
+          <text x="290" y="138" font-family="'IBM Plex Mono',monospace" font-size="8" fill="#2B6240" text-anchor="end">Art. 107 ✓</text>
+          <!-- Resultado -->
+          <rect x="12" y="158" width="324" height="32" fill="#2B6240" opacity=".9" rx="2"/>
+          <text x="174" y="171" font-family="'Barlow Condensed',sans-serif" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">COMPATIBLE SIN CAMBIO DE USO DE SUELO</text>
+          <text x="174" y="183" font-family="'IBM Plex Mono',monospace" font-size="7.5" fill="rgba(255,255,255,.75)" text-anchor="middle">proceso de habilitación simplificado</text>
+        </svg>
+        <div class="diag-caption">Diagrama de compatibilidad normativa — capas PDyOT + SENESCYT</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ T3 LINEAMIENTOS ══ -->
+<div class="pnl tab-content" id="t3">
+  <div class="sec-hdr">
+    <div class="sec-num blue">03</div>
+    <div>
+      <div class="sec-label blue">Propuesta estratégica</div>
+      <div class="sec-title">Lineamientos de Intervención Urbana</div>
+      <div class="sec-desc">Cinco lineamientos técnicamente redactados, articulados a los problemas identificados y a las potencialidades del sector. Cada uno es verificable, representado gráficamente y relacionado con espacio público, movilidad, equipamiento y estructura urbana.</div>
+    </div>
+  </div>
+
+  <div class="items-grid">
+
+    <!-- L1 -->
+    <div class="item">
+      <div class="item-n">
+        <span style="font-family:var(--cond);font-size:28px;font-weight:900;color:var(--lin);line-height:1">L1</span>
+        <span class="item-code">MOVILIDAD</span>
+      </div>
+      <div class="item-body">
+        <div class="item-tag lin">Movilidad activa</div>
+        <div class="item-title lin">Consolidar un corredor de movilidad peatonal y ciclista de 4,50 m en el frente del predio sobre Av. México, con bahía de parada y acceso seguro desde el transporte público</div>
+        <div class="item-desc">Diseñar una intervención de acera y ciclovía en los 293 m del frente del campus sobre Av. México con sección de 4,50 m mínimo: acera de 3,00 m libre de obstáculos + ciclovía de 1,50 m con separación física de 0,60 m de banda de mobiliario (arborización, bolardos, bicicleteros). Incorporar una bahía de parada de bus de 3,00 m en el frente del campus (mínimo una por sentido) y dos cruces peatonales elevados en los accesos principales del campus, con señalización luminosa activa en horas pico.</div>
+        <div class="item-notes">
+          <div class="note"><span class="note-k">Responde a</span><span class="note-v">P1 (congestión vehicular) + P4 (acera deficiente): resuelve el conflicto de flujos frente al campus y garantiza acceso peatonal y ciclista seguro</span></div>
+          <div class="note"><span class="note-k">Potencia</span><span class="note-v">PT1 (Av. México como corredor de alta accesibilidad): convierte la parada de bus en una entrada de campus legible y segura para los 6.000 estudiantes</span></div>
+          <div class="note"><span class="note-k">Indicador</span><span class="note-v">Acera libre ≥3,00 m en los 293 m del frente. Ciclovía ≥1,50 m. 2 bahías de bus. 2 cruces peatonales elevados. Iluminación ≥30 lux (INEN ISO 8995-1)</span></div>
+        </div>
+      </div>
+      <div class="item-diagram">
+        <svg width="348" height="200" viewBox="0 0 348 200">
+          <rect width="348" height="200" fill="#F7F6F2"/>
+          <!-- Sección transversal del corredor -->
+          <text x="174" y="14" font-family="'IBM Plex Mono',monospace" font-size="7.5" fill="#777" text-anchor="middle" letter-spacing="1">SECCIÓN TRANSVERSAL PROPUESTA</text>
+          <!-- Bandas de la sección -->
+          <rect x="0" y="20" width="60" height="80" fill="#E8E6E0" rx="0"/>
+          <text x="30" y="64" font-family="'IBM Plex Mono',monospace" font-size="7" fill="#888" text-anchor="middle">LOTE</text>
+          <!-- Acera peatonal 3m -->
+          <rect x="60" y="20" width="80" height="80" fill="#1C3A5E" opacity=".15" rx="0"/>
+          <text x="100" y="55" font-family="'IBM Plex Mono',monospace" font-size="8" fill="#1C3A5E" text-anchor="middle" font-weight="500">ACERA</text>
+          <text x="100" y="66" font-family="'IBM Plex Mono',monospace" font-size="7.5" fill="#1C3A5E" text-anchor="middle">3,00 m</text>
+          <!-- Ciclista 1.5m -->
+          <rect x="140" y="20" width="40" height="80" fill="#1C3A5E" opacity=".25" rx="0"/>
+          <text x="160" y="58" font-family="'IBM Plex Mono',monospace" font-size="7" fill="#1C3A5E" text-anchor="middle">BICI</text>
+          <text x="160" y="68" font-family="'IBM Plex Mono',monospace" font-size="7" fill="#1C3A5E" text-anchor="middle">1,50</text>
+          <!-- Banda mobiliario -->
+          <rect x="180" y="20" width="16" height="80" fill="#1C3A5E" opacity=".4" rx="0"/>
+          <text x="188" y="70" font-family="'IBM Plex Mono',monospace" font-size="6" fill="#fff" text-anchor="middle" transform="rotate(90,188,60)">mob.</text>
+          <!-- Carril vehicular -->
+          <rect x="196" y="20" width="110" height="80" fill="#E8E6E0" rx="0"/>
+          <text x="251" y="64" font-family="'IBM Plex Mono',monospace" font-size="8" fill="#888" text-anchor="middle">CALZADA VEHICULAR</text>
+          <!-- Fondo de lote -->
+          <rect x="306" y="20" width="42" height="80" fill="#E8E6E0" rx="0"/>
+          <text x="327" y="64" font-family="'IBM Plex Mono',monospace" font-size="7" fill="#888" text-anchor="middle">LOTE</text>
+          <!-- Cotas -->
+          <line x1="60" y1="108" x2="140" y2="108" stroke="#1C3A5E" stroke-width="1"/>
+          <text x="100" y="120" font-family="'IBM Plex Mono',monospace" font-size="7.5" fill="#1C3A5E" text-anchor="middle">3,00 m</text>
+          <line x1="140" y1="108" x2="180" y2="108" stroke="#1C3A5E" stroke-width="1"/>
+          <text x="160" y="120" font-family="'IBM Plex Mono',monospace" font-size="7" fill="#1C3A5E" text-anchor="middle">1,50</text>
+          <line x1="180" y1="108" x2="196" y2="108" stroke="#1C3A5E" stroke-width="1"/>
+          <text x="188" y="120" font-family="'IBM Plex Mono',monospace" font-size="6" fill="#1C3A5E" text-anchor="middle">.60</text>
+          <!-- Indicador longitud -->
+          <rect x="30" y="145" width="290" height="40" fill="#1C3A5E" opacity=".9" rx="2"/>
+          <text x="175" y="161" font-family="'Barlow Condensed',sans-serif" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">LONGITUD MÍNIMA: 800 m</text>
+          <text x="175" y="177" font-family="'IBM Plex Mono',monospace" font-size="7.5" fill="rgba(255,255,255,.7)" text-anchor="middle">desde parada de bus hasta acceso del campus</text>
+        </svg>
+        <div class="diag-caption">Sección propuesta — corredor movilidad activa 4,50 m mín.</div>
+      </div>
+    </div>
+
+    <!-- L2 -->
+    <div class="item">
+      <div class="item-n">
+        <span style="font-family:var(--cond);font-size:28px;font-weight:900;color:var(--lin);line-height:1">L2</span>
+        <span class="item-code">ESPACIO PÚBLICO</span>
+      </div>
+      <div class="item-body">
+        <div class="item-tag lin">Espacio público</div>
+        <div class="item-title lin">Estructurar un sistema de espacio público de acceso libre articulado a la plaza cívica del campus, como aporte urbano al déficit de El Batán en un radio de 600 m</div>
+        <div class="item-desc">Diseñar la plaza cívica del campus (mínimo 2.000 m²) con acceso público libre desde Av. México —sin rejas ni barreras—, conectada mediante un pasaje peatonal arbolado (ancho ≥4 m) al interior del campus y a las calles Panamá e Isla Martinica. Complementar con dos espacios de escala barrial (400–600 m² c/u) en los extremos del frente de 293 m, incorporando mobiliario urbano, arborización nativa andina y iluminación ≥30 lux. El sistema debe elevar el índice de espacio verde del sector de 2,1 a ≥9 m²/hab en el radio de 600 m.</div>
+        <div class="item-notes">
+          <div class="note"><span class="note-k">Responde a</span><span class="note-v">P3 (déficit espacio público El Batán): aporta 6,9 m²/hab de espacio verde efectivo en el radio de 600 m del campus</span></div>
+          <div class="note"><span class="note-k">Potencia</span><span class="note-v">PT4 (frente 293 m): la plaza cívica en el frente del campus convierte el borde inactivo en el espacio público de referencia del sector El Batán</span></div>
+          <div class="note"><span class="note-k">Indicador</span><span class="note-v">Plaza cívica: ≥2.000 m² de acceso libre. 2 espacios barriales de 400–600 m² en extremos del frente. Meta: ≥9 m²/hab ONU-Hábitat</span></div>
+        </div>
+      </div>
+      <div class="item-diagram">
+        <svg width="348" height="200" viewBox="0 0 348 200">
+          <rect width="348" height="200" fill="#F7F6F2"/>
+          <!-- Red de espacios públicos -->
+          <!-- Plaza central (campus) -->
+          <rect x="134" y="70" width="80" height="60" fill="#1C3A5E" opacity=".15" rx="2" stroke="#1C3A5E" stroke-width="2" stroke-dasharray="4,2"/>
+          <text x="174" y="104" font-family="'Barlow Condensed',sans-serif" font-size="9" fill="#1C3A5E" font-weight="700" text-anchor="middle">CAMPUS</text>
+          <!-- Plaza cívica dentro del campus -->
+          <rect x="144" y="74" width="40" height="30" fill="#1C3A5E" opacity=".25" rx="1"/>
+          <text x="164" y="94" font-family="'IBM Plex Mono',monospace" font-size="7" fill="#fff" text-anchor="middle">PLAZA</text>
+          <!-- Plazas barriales -->
+          <rect x="24" y="30" width="42" height="32" fill="#1C3A5E" opacity=".2" rx="1" stroke="#1C3A5E" stroke-width="1.5"/>
+          <text x="45" y="50" font-family="'IBM Plex Mono',monospace" font-size="7" fill="#1C3A5E" text-anchor="middle">PZ. BARRIAL</text>
+          <text x="45" y="58" font-family="'IBM Plex Mono',monospace" font-size="6.5" fill="#1C3A5E" text-anchor="middle">400–600 m²</text>
+          <rect x="282" y="50" width="42" height="32" fill="#1C3A5E" opacity=".2" rx="1" stroke="#1C3A5E" stroke-width="1.5"/>
+          <text x="303" y="70" font-family="'IBM Plex Mono',monospace" font-size="7" fill="#1C3A5E" text-anchor="middle">PZ. BARRIAL</text>
+          <rect x="24" y="140" width="42" height="32" fill="#1C3A5E" opacity=".2" rx="1" stroke="#1C3A5E" stroke-width="1.5"/>
+          <text x="45" y="160" font-family="'IBM Plex Mono',monospace" font-size="7" fill="#1C3A5E" text-anchor="middle">PZ. BARRIAL</text>
+          <!-- Pasajes peatonales -->
+          <line x1="66" y1="46" x2="134" y2="88" stroke="#1C3A5E" stroke-width="4" opacity=".3"/>
+          <line x1="282" y1="66" x2="214" y2="90" stroke="#1C3A5E" stroke-width="4" opacity=".3"/>
+          <line x1="66" y1="156" x2="134" y2="120" stroke="#1C3A5E" stroke-width="4" opacity=".3"/>
+          <text x="85" y="62" font-family="'IBM Plex Mono',monospace" font-size="7" fill="#1C3A5E" transform="rotate(-30,85,62)">pasaje ≥4 m</text>
+          <!-- Meta m²/hab -->
+          <rect x="130" y="148" width="88" height="42" fill="#1C3A5E" opacity=".9" rx="2"/>
+          <text x="174" y="163" font-family="'Barlow Condensed',sans-serif" font-size="14" fill="#fff" text-anchor="middle" font-weight="900">≥9 m²/hab</text>
+          <text x="174" y="179" font-family="'IBM Plex Mono',monospace" font-size="7" fill="rgba(255,255,255,.7)" text-anchor="middle">meta ONU-Hábitat</text>
+        </svg>
+        <div class="diag-caption">Diagrama sistema de espacio público jerarquizado — red en 3 escalas</div>
+      </div>
+    </div>
+
+    <!-- L3 -->
+    <div class="item">
+      <div class="item-n">
+        <span style="font-family:var(--cond);font-size:28px;font-weight:900;color:var(--lin);line-height:1">L3</span>
+        <span class="item-code">BORDE ACTIVO</span>
+      </div>
+      <div class="item-body">
+        <div class="item-tag lin">Borde activo</div>
+        <div class="item-title lin">Activar la totalidad de los 293 m de frente sobre Av. México con programa de planta baja accesible al público, eliminando el borde inactivo existente</div>
+        <div class="item-desc">Diseñar la planta baja del frente del campus como un frente urbano continuo y activo en los 293 m sobre Av. México: galería de exposiciones abierta, retail lab (F2), cafetería con terraza exterior, cicloparqueadero cubierto de 200 plazas accesible desde la calle, accesos peatonales señalizados y mobiliario de borde (bancas, arborización, iluminación). El límite del campus se define mediante diferencia de nivel, vegetación y mobiliario — nunca con muros ciegos o rejas. La planta baja activa opera 7 días a la semana y en horario extendido (7h–22h).</div>
+        <div class="item-notes">
+          <div class="note"><span class="note-k">Responde a</span><span class="note-v">P2 (borde inactivo 293 m): transforma el 100% del frente sobre Av. México de borde muerto a frente urbano activo con ≥80% de planta baja con uso público</span></div>
+          <div class="note"><span class="note-k">Potencia</span><span class="note-v">PT4 (frente 293 m de máxima visibilidad): la activación de la fachada posiciona el campus como hito arquitectónico y generador de vida urbana en Av. México</span></div>
+          <div class="note"><span class="note-k">Indicador</span><span class="note-v">293 m de frente activo (100%). 0 rejas o muros ciegos. ≥80% planta baja con uso público. Cicloparqueadero ≥200 plazas. Horario: 7h–22h mínimo</span></div>
+        </div>
+      </div>
+      <div class="item-diagram">
+        <svg width="348" height="200" viewBox="0 0 348 200">
+          <rect width="348" height="200" fill="#F7F6F2"/>
+          <!-- Vista en planta del borde -->
+          <text x="174" y="14" font-family="'IBM Plex Mono',monospace" font-size="7.5" fill="#777" text-anchor="middle">PLANTA ESQUEMÁTICA — FRENTE URBANO ACTIVO</text>
+          <!-- Vía principal -->
+          <rect x="0" y="22" width="348" height="30" fill="#DDDBD5"/>
+          <text x="174" y="41" font-family="'IBM Plex Mono',monospace" font-size="7.5" fill="#888" text-anchor="middle">VÍA COLECTORA PRINCIPAL</text>
+          <!-- Frente activo -->
+          <rect x="50" y="52" width="248" height="40" fill="#1C3A5E" opacity=".2" rx="1" stroke="#1C3A5E" stroke-width="2"/>
+          <text x="174" y="67" font-family="'IBM Plex Mono',monospace" font-size="8" fill="#1C3A5E" text-anchor="middle" font-weight="500">FRENTE URBANO ACTIVO ≥80 m</text>
+          <!-- Usos en frente -->
+          <rect x="54" y="56" width="50" height="32" fill="#1C3A5E" opacity=".3" rx="1"/>
+          <text x="79" y="74" font-family="'IBM Plex Mono',monospace" font-size="7" fill="#fff" text-anchor="middle">GALERÍA</text>
+          <rect x="109" y="56" width="50" height="32" fill="#1C3A5E" opacity=".25" rx="1"/>
+          <text x="134" y="74" font-family="'IBM Plex Mono',monospace" font-size="7" fill="#fff" text-anchor="middle">CAFETERÍA</text>
+          <rect x="164" y="56" width="50" height="32" fill="#1C3A5E" opacity=".3" rx="1"/>
+          <text x="189" y="74" font-family="'IBM Plex Mono',monospace" font-size="7" fill="#fff" text-anchor="middle">BICI +200</text>
+          <rect x="219" y="56" width="75" height="32" fill="#1C3A5E" opacity=".2" rx="1"/>
+          <text x="256" y="74" font-family="'IBM Plex Mono',monospace" font-size="7" fill="#1C3A5E" text-anchor="middle">acceso campus</text>
+          <!-- Interior campus -->
+          <rect x="50" y="95" width="248" height="90" fill="#ECEAE4" rx="1"/>
+          <text x="174" y="148" font-family="'IBM Plex Mono',monospace" font-size="8" fill="#AAA" text-anchor="middle">INTERIOR CAMPUS</text>
+          <!-- Sin rejas -->
+          <text x="174" y="115" font-family="'Barlow Condensed',sans-serif" font-size="10" fill="#B83025" text-anchor="middle" font-weight="700" opacity=".6">0 REJAS · 0 MUROS CIEGOS</text>
+          <text x="174" y="128" font-family="'IBM Plex Mono',monospace" font-size="7.5" fill="#B83025" text-anchor="middle" opacity=".8">límite: jardinería + mobiliario + topografía</text>
+          <!-- Cotas -->
+          <line x1="50" y1="195" x2="298" y2="195" stroke="#1C3A5E" stroke-width="1"/>
+          <line x1="50" y1="190" x2="50" y2="200" stroke="#1C3A5E" stroke-width="1"/>
+          <line x1="298" y1="190" x2="298" y2="200" stroke="#1C3A5E" stroke-width="1"/>
+          <text x="174" y="192" font-family="'IBM Plex Mono',monospace" font-size="7.5" fill="#1C3A5E" text-anchor="middle">≥80 m frente activo</text>
+        </svg>
+        <div class="diag-caption">Planta esquemática — fachada urbana activa y permeable</div>
+      </div>
+    </div>
+
+    <!-- L4 -->
+    <div class="item">
+      <div class="item-n">
+        <span style="font-family:var(--cond);font-size:28px;font-weight:900;color:var(--lin);line-height:1">L4</span>
+        <span class="item-code">CORREDOR VERDE</span>
+      </div>
+      <div class="item-body">
+        <div class="item-tag lin">Estructura urbana e implantación</div>
+        <div class="item-title lin">Definir una implantación vertical de 5–7 pisos según PIT O-6 que maximice la superficie libre en planta baja para espacio público, verde y programa compartido</div>
+        <div class="item-desc">Aplicar la edificabilidad máxima del PIT O-6 (5–7 pisos, IE básico 3,7, implantación aislada con retiros frontal 6 m, lateral 4 m, posterior 4 m) para concentrar el área construida en bloques verticales eficientes que liberen la mayor superficie posible en planta baja. Con 46.277 m² de terreno y una implantación aislada de 5–7 pisos, se puede obtener área construida de 90.000–130.000 m² liberando más de 35.000 m² de planta baja para espacio público, jardines, deportes y programa exterior del campus.</div>
+        <div class="item-notes">
+          <div class="note"><span class="note-k">Responde a</span><span class="note-v">P3 (déficit espacio público): la implantación vertical libera &gt;35.000 m² de planta baja para espacio público y verde, resolviendo el déficit de 6,9 m²/hab del sector</span></div>
+          <div class="note"><span class="note-k">Potencia</span><span class="note-v">PT2 (46.277 m² edificables) + PT3 (PIT O-6 hasta 7 pisos): maximiza el potencial normativo del predio en una implantación eficiente y con máximo espacio libre</span></div>
+          <div class="note"><span class="note-k">Indicador</span><span class="note-v">Edificios de 5–7 pisos en implantación aislada. IE ≤3,7 (PIT O-6). Área libre planta baja: &gt;35.000 m² (75% del terreno). Retiros cumplidos: frontal 6m, lateral 4m, posterior 4m</span></div>
+        </div>
+      </div>
+      <div class="item-diagram">
+        <svg width="348" height="200" viewBox="0 0 348 200">
+          <rect width="348" height="200" fill="#F7F6F2"/>
+          <!-- Campus -->
+          <rect x="84" y="20" width="180" height="90" fill="#1C3A5E" opacity=".1" rx="2" stroke="#1C3A5E" stroke-width="1.5" stroke-dasharray="4,2"/>
+          <text x="174" y="70" font-family="'Barlow Condensed',sans-serif" font-size="10" fill="#1C3A5E" font-weight="700" text-anchor="middle">CAMPUS</text>
+          <!-- Jardín botánico -->
+          <rect x="94" y="94" width="55" height="28" fill="#2B6240" opacity=".3" rx="1"/>
+          <text x="121" y="112" font-family="'IBM Plex Mono',monospace" font-size="7" fill="#2B6240" text-anchor="middle">J. BOT. F1</text>
+          <!-- Corredor verde (franja) -->
+          <path d="M0 135 Q50 127 84 130 Q120 133 155 128 Q190 123 264 132 Q306 137 348 130" fill="#2B6240" opacity=".2"/>
+          <path d="M0 147 Q50 139 84 142 Q120 145 155 140 Q190 135 264 144 Q306 149 348 142" fill="#2B6240" opacity=".15"/>
+          <path d="M0 135 Q50 127 84 130 Q120 133 155 128 Q190 123 264 132 Q306 137 348 130" stroke="#2B6240" stroke-width="1.5" fill="none" opacity=".5"/>
+          <path d="M0 147 Q50 139 84 142 Q120 145 155 140 Q190 135 264 144 Q306 149 348 142" stroke="#2B6240" stroke-width="1.5" fill="none" opacity=".5"/>
+          <text x="60" y="143" font-family="'IBM Plex Mono',monospace" font-size="7.5" fill="#2B6240" font-weight="500">CORREDOR ECOLÓGICO ≥8 m</text>
+          <!-- Quebrada -->
+          <path d="M0 158 Q60 150 120 157 Q180 164 240 157 Q300 150 348 157" stroke="#4A9B6A" stroke-width="3" fill="none"/>
+          <text x="174" y="178" font-family="'IBM Plex Mono',monospace" font-size="8" fill="#4A9B6A" text-anchor="middle">quebradas sistema hídrico Tomebamba</text>
+          <!-- Suelo protegido -->
+          <rect x="0" y="185" width="348" height="15" fill="#E8F3ED"/>
+          <text x="174" y="195" font-family="'IBM Plex Mono',monospace" font-size="7" fill="#2B6240" text-anchor="middle">borde periurbano → suelo protegido</text>
+          <!-- Conexión jardín-corredor -->
+          <line x1="121" y1="122" x2="121" y2="132" stroke="#2B6240" stroke-width="2" stroke-dasharray="3,2"/>
+          <!-- Cota corredor -->
+          <line x1="10" y1="130" x2="10" y2="148" stroke="#2B6240" stroke-width="1.5"/>
+          <text x="16" y="142" font-family="'IBM Plex Mono',monospace" font-size="7.5" fill="#2B6240">8 m</text>
+        </svg>
+        <div class="diag-caption">Esquema corredor ecológico — campus → quebradas → borde</div>
+      </div>
+    </div>
+
+    <!-- L5 -->
+    <div class="item">
+      <div class="item-n">
+        <span style="font-family:var(--cond);font-size:28px;font-weight:900;color:var(--lin);line-height:1">L5</span>
+        <span class="item-code">CENTRALIDAD</span>
+      </div>
+      <div class="item-body">
+        <div class="item-tag lin">Conectividad y permeabilidad</div>
+        <div class="item-title lin">Garantizar la permeabilidad urbana del campus en los cuatro frentes del predio, articulando el proyecto con la trama vial del Batán mediante accesos peatonales continuos</div>
+        <div class="item-desc">Diseñar accesos peatonales en los cuatro frentes del terreno (Av. México, calle Panamá, calle Isla Martinica y frente posterior) para garantizar que el campus no opere como un recinto cerrado sino como una pieza permeable de la trama urbana del Batán. Cada acceso debe conectar con las calles adyacentes mediante pasajes peatonales con ancho ≥4 m, iluminación ≥30 lux y señalética de orientación. Esta permeabilidad en cuatro frentes permite que el campus funcione como un atajo peatonal seguro entre las calles del sector, incrementando el uso del espacio público interior del campus fuera del horario académico.</div>
+        <div class="item-notes">
+          <div class="note"><span class="note-k">Responde a</span><span class="note-v">P2 (borde inactivo) + P4 (acera deficiente): la permeabilidad en 4 frentes elimina el efecto "muro" del campus y activa el espacio público interior fuera del horario académico</span></div>
+          <div class="note"><span class="note-k">Potencia</span><span class="note-v">PT1 (Av. México accesible): los 4 accesos conectan con la red de transporte público del corredor, maximizando la accesibilidad del campus desde todos los frentes del sector</span></div>
+          <div class="note"><span class="note-k">Indicador</span><span class="note-v">≥4 accesos peatonales en 4 frentes. Pasaje interior ≥4 m ancho. Iluminación ≥30 lux. Horario de apertura pública: 6h–23h. 0 cierres perimetrales continuos</span></div>
+        </div>
+      </div>
+      <div class="item-diagram">
+        <svg width="348" height="200" viewBox="0 0 348 200">
+          <rect width="348" height="200" fill="#F7F6F2"/>
+          <!-- Radio de influencia -->
+          <circle cx="174" cy="100" r="80" fill="#1C3A5E" opacity=".06" stroke="#1C3A5E" stroke-width="1" stroke-dasharray="5,3"/>
+          <text x="268" y="48" font-family="'IBM Plex Mono',monospace" font-size="7.5" fill="#1C3A5E" opacity=".8">r = 400 m</text>
+          <!-- Zona de densificación mixta (anillo) -->
+          <circle cx="174" cy="100" r="80" fill="none" stroke="#1C3A5E" stroke-width="20" opacity=".1"/>
+          <!-- Campus central -->
+          <rect x="144" y="74" width="60" height="52" fill="#1C3A5E" opacity=".25" rx="2" stroke="#1C3A5E" stroke-width="2"/>
+          <text x="174" y="100" font-family="'Barlow Condensed',sans-serif" font-size="10" fill="#1C3A5E" font-weight="800" text-anchor="middle">CAMPUS</text>
+          <text x="174" y="112" font-family="'Barlow Condensed',sans-serif" font-size="8" fill="#1C3A5E" text-anchor="middle">ZONA 6</text>
+          <!-- Usos en el anillo -->
+          <rect x="66" y="50" width="36" height="28" fill="#1C3A5E" opacity=".2" rx="1"/>
+          <text x="84" y="68" font-family="'IBM Plex Mono',monospace" font-size="7" fill="#1C3A5E" text-anchor="middle">VIVIENDA</text>
+          <rect x="246" y="56" width="36" height="28" fill="#C8372B" opacity=".15" rx="1"/>
+          <text x="264" y="68" font-family="'IBM Plex Mono',monospace" font-size="7" fill="#C8372B" text-anchor="middle">SALUD</text>
+          <rect x="56" y="122" width="36" height="28" fill="#1C3A5E" opacity=".18" rx="1"/>
+          <text x="74" y="140" font-family="'IBM Plex Mono',monospace" font-size="7" fill="#1C3A5E" text-anchor="middle">COMERC.</text>
+          <rect x="256" y="118" width="36" height="28" fill="#2B6240" opacity=".2" rx="1"/>
+          <text x="274" y="136" font-family="'IBM Plex Mono',monospace" font-size="7" fill="#2B6240" text-anchor="middle">CULTURA</text>
+          <!-- Altura max indicador -->
+          <rect x="12" y="30" width="50" height="160" fill="none" stroke="#1C3A5E" stroke-width="1" stroke-dasharray="3,2" rx="1"/>
+          <!-- 4 plantas -->
+          <rect x="13" y="150" width="48" height="38" fill="#1C3A5E" opacity=".5" rx="1"/>
+          <rect x="13" y="110" width="48" height="38" fill="#1C3A5E" opacity=".4" rx="1"/>
+          <rect x="13" y="70" width="48" height="38" fill="#1C3A5E" opacity=".3" rx="1"/>
+          <rect x="13" y="30" width="48" height="38" fill="#1C3A5E" opacity=".2" rx="1"/>
+          <text x="37" y="52" font-family="'IBM Plex Mono',monospace" font-size="7" fill="#fff" text-anchor="middle">PB activa</text>
+          <text x="37" y="92" font-family="'IBM Plex Mono',monospace" font-size="7" fill="#fff" text-anchor="middle">P1</text>
+          <text x="37" y="132" font-family="'IBM Plex Mono',monospace" font-size="7" fill="#fff" text-anchor="middle">P2</text>
+          <text x="37" y="172" font-family="'IBM Plex Mono',monospace" font-size="7" fill="#fff" text-anchor="middle">P3</text>
+          <text x="37" y="196" font-family="'IBM Plex Mono',monospace" font-size="6.5" fill="#1C3A5E" text-anchor="middle">max 4 plt.</text>
+        </svg>
+        <div class="diag-caption">Diagrama de densificación mixta — radio 400 m, 4 plantas máx.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ T4 SÍNTESIS ══ -->
+<div class="pnl tab-content" id="t4">
+  <div class="sec-hdr" style="padding-top:52px;margin-bottom:36px">
+    <div style="font-family:var(--cond);font-size:100px;font-weight:900;line-height:.85;letter-spacing:-5px;color:var(--ink);opacity:.07;user-select:none;flex-shrink:0">SÍN</div>
+    <div>
+      <div style="font-family:var(--mono);font-size:9px;letter-spacing:3px;text-transform:uppercase;color:#aaa;margin-bottom:8px">Síntesis del diagnóstico</div>
+      <div style="font-family:var(--cond);font-size:clamp(22px,3vw,40px);font-weight:700;letter-spacing:-1px;text-transform:uppercase;line-height:1.1">Matriz de articulación<br>Problemas → Potencialidades → Lineamientos</div>
+    </div>
+  </div>
+
+  <div class="resumen">
+    <div class="res-col">
+      <div class="res-header prob">01 — Problemas urbanos</div>
+      <div class="res-item"><span class="res-item-code">P1</span><span class="res-item-text">Congestión vehicular y conflicto peatonal en Av. México frente al predio — sin bahía de bus ni cruce seguro</span></div>
+      <div class="res-item"><span class="res-item-code">P2</span><span class="res-item-text">Borde inactivo de 293 m sobre Av. México — cerramiento sin usos activos ni continuidad de acera</span></div>
+      <div class="res-item"><span class="res-item-code">P3</span><span class="res-item-text">Déficit de espacio público en El Batán — 2,1 m²/hab frente a 9 m²/hab ONU-Hábitat en radio 600 m</span></div>
+      <div class="res-item"><span class="res-item-code">P4</span><span class="res-item-text">Infraestructura peatonal deficiente en frente del predio — aceras &lt;0,90 m libre, sin ciclovía en Av. México</span></div>
+      <div class="res-item"><span class="res-item-code">P5</span><span class="res-item-text">Ausencia de equipamiento técnico superior en radio 1 km del predio — oferta más cercana a 4,5 km</span></div>
+    </div>
+    <div class="res-col">
+      <div class="res-header pot">02 — Potencialidades urbanas</div>
+      <div class="res-item"><span class="res-item-code">PT1</span><span class="res-item-text">Av. México: ≥8 líneas de bus urbano y conexión directa al Terminal Terrestre — bus cada 8–15 min</span></div>
+      <div class="res-item"><span class="res-item-code">PT2</span><span class="res-item-text">46.277 m² totalmente edificables (IPRUS) sin afectaciones — mayor disponibilidad en zona PIT O-6 norte</span></div>
+      <div class="res-item"><span class="res-item-code">PT3</span><span class="res-item-text">PIT O-6 admite EQU_1–EQU_11 restringido y hasta 7 pisos — sin cambio de uso del suelo requerido</span></div>
+      <div class="res-item"><span class="res-item-code">PT4</span><span class="res-item-text">293 m de frente sobre Av. México — máxima visibilidad y exposición urbana en corredor de 18.000–22.000 veh/día</span></div>
+      <div class="res-item"><span class="res-item-code">PT5</span><span class="res-item-text">Infraestructura de servicios completa en Av. México: alcantarillado ✓, electricidad ✓, basura municipal ✓</span></div>
+    </div>
+    <div class="res-col">
+      <div class="res-header lin">03 — Lineamientos de intervención</div>
+      <div class="res-item"><span class="res-item-code">L1</span><span class="res-item-text">Corredor peatonal-ciclista 4,50 m en los 293 m del frente + bahía de bus + 2 cruces peatonales elevados</span></div>
+      <div class="res-item"><span class="res-item-code">L2</span><span class="res-item-text">Plaza cívica ≥2.000 m² de acceso libre + 2 espacios barriales en extremos del frente · meta ≥9 m²/hab</span></div>
+      <div class="res-item"><span class="res-item-code">L3</span><span class="res-item-text">293 m de frente activo 100% — galería + retail lab + cafetería + cicloparqueadero · 0 rejas · 7h–22h</span></div>
+      <div class="res-item"><span class="res-item-code">L4</span><span class="res-item-text">Implantación vertical 5–7 pisos (PIT O-6) · IE ≤3,7 · libera &gt;35.000 m² de planta baja para espacio público</span></div>
+      <div class="res-item"><span class="res-item-code">L5</span><span class="res-item-text">Permeabilidad en 4 frentes del predio — accesos peatonales ≥4 m en Av. México, Panamá, Martinica y posterior</span></div>
+    </div>
+  </div>
+
+  <!-- Mapa de relaciones -->
+  <div style="border:1px solid var(--g1);background:#fff;padding:28px;margin-top:20px">
+    <div style="font-family:var(--mono);font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:#aaa;margin-bottom:20px">Matriz de articulación — Problema → Lineamiento → Potencialidad</div>
+    <svg width="100%" viewBox="0 0 900 220" style="display:block">
+      <rect width="900" height="220" fill="#fff"/>
+      <!-- Problemas (izq) -->
+      <g font-family="'IBM Plex Mono',monospace" font-size="8.5" fill="#B83025">
+        <rect x="10" y="18" width="180" height="28" fill="#B83025" opacity=".1" rx="2" stroke="#B83025" stroke-width="1"/>
+        <text x="100" y="36" text-anchor="middle" font-weight="500">P1 — Conflicto vial</text>
+        <rect x="10" y="54" width="180" height="28" fill="#B83025" opacity=".1" rx="2" stroke="#B83025" stroke-width="1"/>
+        <text x="100" y="72" text-anchor="middle" font-weight="500">P2 — Fragmentación</text>
+        <rect x="10" y="90" width="180" height="28" fill="#B83025" opacity=".1" rx="2" stroke="#B83025" stroke-width="1"/>
+        <text x="100" y="108" text-anchor="middle" font-weight="500">P3 — Déficit esp. público</text>
+        <rect x="10" y="126" width="180" height="28" fill="#B83025" opacity=".1" rx="2" stroke="#B83025" stroke-width="1"/>
+        <text x="100" y="144" text-anchor="middle" font-weight="500">P4 — Sin equip. técnico</text>
+        <rect x="10" y="162" width="180" height="28" fill="#B83025" opacity=".1" rx="2" stroke="#B83025" stroke-width="1"/>
+        <text x="100" y="180" text-anchor="middle" font-weight="500">P5 — Borde degradado</text>
+      </g>
+      <!-- Lineamientos (centro) -->
+      <g font-family="'IBM Plex Mono',monospace" font-size="8.5" fill="#1C3A5E">
+        <rect x="360" y="10" width="180" height="28" fill="#1C3A5E" opacity=".12" rx="2" stroke="#1C3A5E" stroke-width="1.5"/>
+        <text x="450" y="28" text-anchor="middle" font-weight="600">L1 — Movilidad activa</text>
+        <rect x="360" y="46" width="180" height="28" fill="#1C3A5E" opacity=".12" rx="2" stroke="#1C3A5E" stroke-width="1.5"/>
+        <text x="450" y="64" text-anchor="middle" font-weight="600">L2 — Espacio público</text>
+        <rect x="360" y="82" width="180" height="28" fill="#1C3A5E" opacity=".12" rx="2" stroke="#1C3A5E" stroke-width="1.5"/>
+        <text x="450" y="100" text-anchor="middle" font-weight="600">L3 — Frente activo</text>
+        <rect x="360" y="118" width="180" height="28" fill="#1C3A5E" opacity=".12" rx="2" stroke="#1C3A5E" stroke-width="1.5"/>
+        <text x="450" y="136" text-anchor="middle" font-weight="600">L4 — Corredor verde</text>
+        <rect x="360" y="154" width="180" height="28" fill="#1C3A5E" opacity=".12" rx="2" stroke="#1C3A5E" stroke-width="1.5"/>
+        <text x="450" y="172" text-anchor="middle" font-weight="600">L5 — Centralidad mixta</text>
+      </g>
+      <!-- Potencialidades (der) -->
+      <g font-family="'IBM Plex Mono',monospace" font-size="8.5" fill="#2B6240">
+        <rect x="710" y="18" width="180" height="28" fill="#2B6240" opacity=".1" rx="2" stroke="#2B6240" stroke-width="1"/>
+        <text x="800" y="36" text-anchor="middle" font-weight="500">PT1 — Accesibilidad</text>
+        <rect x="710" y="54" width="180" height="28" fill="#2B6240" opacity=".1" rx="2" stroke="#2B6240" stroke-width="1"/>
+        <text x="800" y="72" text-anchor="middle" font-weight="500">PT2 — Suelo disponible</text>
+        <rect x="710" y="90" width="180" height="28" fill="#2B6240" opacity=".1" rx="2" stroke="#2B6240" stroke-width="1"/>
+        <text x="800" y="108" text-anchor="middle" font-weight="500">PT3 — Centralidad</text>
+        <rect x="710" y="126" width="180" height="28" fill="#2B6240" opacity=".1" rx="2" stroke="#2B6240" stroke-width="1"/>
+        <text x="800" y="144" text-anchor="middle" font-weight="500">PT4 — Conectividad verde</text>
+        <rect x="710" y="162" width="180" height="28" fill="#2B6240" opacity=".1" rx="2" stroke="#2B6240" stroke-width="1"/>
+        <text x="800" y="180" text-anchor="middle" font-weight="500">PT5 — Marco normativo</text>
+      </g>
+      <!-- Flechas P→L -->
+      <g stroke="#B83025" stroke-width="1" fill="none" opacity=".5" stroke-dasharray="4,2">
+        <line x1="190" y1="32" x2="360" y2="24"/><line x1="190" y1="68" x2="360" y2="60"/>
+        <line x1="190" y1="68" x2="360" y2="96"/><line x1="190" y1="104" x2="360" y2="60"/>
+        <line x1="190" y1="140" x2="360" y2="60"/><line x1="190" y1="140" x2="360" y2="168"/>
+        <line x1="190" y1="176" x2="360" y2="132"/>
+      </g>
+      <!-- Flechas L→PT -->
+      <g stroke="#1C3A5E" stroke-width="1" fill="none" opacity=".5" stroke-dasharray="4,2">
+        <line x1="540" y1="24" x2="710" y2="32"/><line x1="540" y1="24" x2="710" y2="68"/>
+        <line x1="540" y1="60" x2="710" y2="104"/><line x1="540" y1="96" x2="710" y2="32"/>
+        <line x1="540" y1="96" x2="710" y2="104"/><line x1="540" y1="132" x2="710" y2="140"/>
+        <line x1="540" y1="168" x2="710" y2="104"/><line x1="540" y1="168" x2="710" y2="176"/>
+      </g>
+      <!-- Etiquetas -->
+      <text x="280" y="205" font-family="'IBM Plex Mono',monospace" font-size="8" fill="#B83025" text-anchor="middle" opacity=".7">← responde a</text>
+      <text x="630" y="205" font-family="'IBM Plex Mono',monospace" font-size="8" fill="#2B6240" text-anchor="middle" opacity=".7">potencia →</text>
+    </svg>
+  </div>
+
+  <div style="margin-top:20px;border:1px solid var(--g1);background:#fff;padding:28px 32px">
+    <div style="font-family:var(--mono);font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:#aaa;margin-bottom:14px">Nota metodológica</div>
+    <p style="font-size:13px;font-weight:300;color:var(--g7);line-height:1.8;max-width:900px">El presente análisis se articula al diagnóstico urbano desarrollado en la Práctica 1 de Urbanismo II (período marzo–agosto 2026). Los problemas identificados son verificables a través de levantamiento de campo, cartografía base del PDyOT de Cuenca 2020–2030 y datos estadísticos del INEC 2022. Los lineamientos propuestos se formulan como base conceptual para el desarrollo del proyecto arquitectónico del Campus Técnico Interprovincial Zona 6, articulando las decisiones de diseño del campus con las condicionantes y oportunidades del sector periurbano sur de Cuenca.</p>
+    <p style="font-size:11px;font-family:var(--mono);color:#bbb;margin-top:14px">Fuentes: PDyOT Cuenca 2020–2030 · INEC Censo 2022 · ONU-Hábitat (2015) · Jan Gehl (2010) Cities for People · MAATE Ecuador 2021 · SENESCYT Ecuador · NEC-SE-DS · INEN 2293:2010</p>
+  </div>
+</div>
+
+</main>
+
+<footer class="ftr">
+  <span>Urbanismo II · Determinación de Problemas, Potencialidades y Lineamientos · Sector El Valle sur · Cuenca</span>
+  <span>Michelle Marín · Esteban Ortíz · Nayeli León · Sexto "A" · 15.05.2026</span>
+</footer>
+
+<script>
+function sw(i){
+  document.querySelectorAll('.pnl').forEach((p,idx)=>p.classList.toggle('active',idx===i));
+  document.querySelectorAll('.nb').forEach((b,idx)=>b.classList.toggle('active',idx===i));
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+</script>
+</body>
+</html>
